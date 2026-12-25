@@ -6,7 +6,7 @@
   <title>Senior Spring Scrapbook — IU ’27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet" />
   <style>
     :root {
       --crimson: #990000;
@@ -25,6 +25,10 @@
       --cream-line: #e8dac0;
       --shadow-soft: 0 12px 30px rgba(36, 24, 16, 0.09);
       --shadow-card: 0 10px 24px rgba(36, 24, 16, 0.11);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-typewriter: 'Special Elite', 'Courier New', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -42,7 +46,7 @@
         radial-gradient(circle at 88% 100%, rgba(120, 82, 46, 0.09), transparent 48%),
         var(--linen);
       color: var(--ink);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: var(--font-ui);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -94,14 +98,14 @@
 
     .brand h1 {
       margin: 0;
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--font-display);
       font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-      font-weight: 600;
-      letter-spacing: -0.015em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .brand-tag {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -238,7 +242,7 @@
 
     /* Left Sidebar / Margin Notes */
     .page-left {
-      background: var(--page-left);
+      background: var(--paper-left);
       border-right: 1px solid var(--border);
       padding: 20px;
       display: flex;
@@ -257,7 +261,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -267,9 +271,9 @@
 
     .bookplate h2 {
       margin: 6px 0 3px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
     }
 
     .who-row {
@@ -280,7 +284,7 @@
       margin-top: 11px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--muted);
     }
@@ -308,7 +312,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.69rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -330,7 +334,7 @@
     }
 
     .cd-unit {
-      background: var(--page-left);
+      background: var(--paper-left);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 4px;
@@ -339,7 +343,7 @@
 
     .cd-num {
       display: block;
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 1.32rem;
       font-weight: 700;
       line-height: 1.1;
@@ -348,7 +352,7 @@
     }
 
     .cd-txt {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.62rem;
       text-transform: uppercase;
       color: var(--muted);
@@ -369,16 +373,16 @@
     }
 
     .cal-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
     }
 
     .cal-nav { display: flex; gap: 4px; }
 
     .cal-nav button {
       border: 1px solid var(--border);
-      background: var(--page-left);
+      background: var(--paper-left);
       color: var(--crimson);
       border-radius: 8px;
       width: 28px;
@@ -395,7 +399,7 @@
     }
 
     .cal-weekdays span {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.65rem;
       color: var(--muted);
       padding-bottom: 4px;
@@ -406,7 +410,7 @@
       border: 1.5px solid transparent;
       background: transparent;
       border-radius: 50%;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.77rem;
       color: var(--ink);
       cursor: pointer;
@@ -448,7 +452,7 @@
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.67rem;
       color: var(--muted);
     }
@@ -521,7 +525,7 @@
     }
 
     .status-strip {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.73rem;
       color: var(--muted);
       margin-bottom: 10px;
@@ -539,11 +543,11 @@
     .day-chip {
       flex: 0 0 auto;
       border: 1px solid var(--border);
-      background: var(--page-left);
+      background: var(--paper-left);
       color: var(--muted);
       padding: 5px 12px;
       border-radius: 999px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.73rem;
       cursor: pointer;
     }
@@ -560,7 +564,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 18px;
-      background: var(--page-left);
+      background: var(--paper-left);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 12px;
@@ -578,15 +582,15 @@
     }
 
     .spread-date {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--font-display);
       font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-      font-weight: 600;
+      font-weight: 700;
       margin: 0;
       color: var(--ink);
     }
 
     .spread-meta {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.73rem;
       color: var(--muted);
     }
@@ -680,12 +684,21 @@
       justify-content: space-between;
     }
 
+    /* Typewriter Post Text */
     .caption {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      line-height: 1.24;
+      font-family: var(--font-typewriter);
+      font-size: 0.98rem;
+      line-height: 1.56;
+      letter-spacing: 0.01em;
       color: var(--ink);
-      margin: 12px 0 8px;
+      margin: 14px 2px 10px;
+      white-space: pre-wrap;
+    }
+
+    .index-card .caption {
+      font-size: 1.03rem;
+      line-height: 1.65;
+      margin-top: 2px;
     }
 
     .stamp-row {
@@ -700,7 +713,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -753,7 +766,7 @@
     /* Crop Controls */
     .crop-controls {
       margin-top: 10px;
-      background: var(--page-left);
+      background: var(--paper-left);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -793,7 +806,7 @@
 
     .crop-slider-wrap label {
       display: block;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.67rem;
       color: var(--muted);
       margin-bottom: 3px;
@@ -832,9 +845,9 @@
 
     .modal h2 {
       margin: 0 0 14px;
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 1.32rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -862,12 +875,17 @@
       color: var(--ink);
     }
 
+    .field textarea {
+      font-family: var(--font-typewriter);
+      line-height: 1.5;
+    }
+
     .link-box {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       word-break: break-all;
       color: var(--ink);
@@ -884,7 +902,7 @@
     }
 
     .invite-row {
-      background: var(--page-left);
+      background: var(--paper-left);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
@@ -897,13 +915,13 @@
     }
 
     .invite-code {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-weight: 600;
       color: var(--crimson-dark);
     }
 
     .vault-box {
-      background: var(--page-left);
+      background: var(--paper-left);
       border: 1.5px dashed var(--crimson);
       border-radius: 12px;
       padding: 18px;
@@ -912,7 +930,7 @@
     }
 
     .vault-countdown {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 1.6rem;
       color: var(--crimson-dark);
       margin: 6px 0;
@@ -982,7 +1000,7 @@
         display: block !important;
         padding: 48px 24px;
         text-align: center;
-        font-family: 'Fraunces', Georgia, serif;
+        font-family: var(--font-display);
         font-size: 1.4rem;
         color: var(--crimson-dark);
       }
@@ -1108,14 +1126,14 @@
   <div class="desk">
     <div class="book-cover">
       <div class="open-book">
-        <!-- Left Margin Column -->
+        <!-- Left Sidebar / Margin Notes -->
         <aside class="page-left">
           <div class="bookplate">
-            <div class="bookplate-tag">
+            <div class="bookplate-tag" id="bookplateTag">
               <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-book" /></svg>
-              Ex Libris • IU ’27
+              <span id="bookplateTagText">Shared Scrapbook • IU ’27</span>
             </div>
-            <h2>Raghav’s Final Semester</h2>
+            <h2 id="bookplateTitle">Senior Spring Scrapbook</h2>
             <div class="spread-meta" id="bookStats">0 memories collected</div>
             <div class="who-row">
               <span>Viewing: <strong id="whoLabel">Reader</strong></span>
@@ -1349,7 +1367,7 @@
   <!-- Host PIN Modal -->
   <div class="backdrop" id="hostModal" aria-hidden="true">
     <div class="modal">
-      <h2>Raghav’s Host Mode</h2>
+      <h2>Host Mode</h2>
       <div class="field">
         <label for="hostPinInput">Host PIN</label>
         <input id="hostPinInput" type="password" autocomplete="off" placeholder="Enter Host PIN" />
@@ -1396,6 +1414,8 @@
     const els = {
       statusBanner: document.getElementById('statusBanner'),
       bookStats: document.getElementById('bookStats'),
+      bookplateTagText: document.getElementById('bookplateTagText'),
+      bookplateTitle: document.getElementById('bookplateTitle'),
       scrapbookContainer: document.getElementById('scrapbookContainer'),
       dayJump: document.getElementById('dayJump'),
       flipNav: document.getElementById('flipNav'),
@@ -1502,6 +1522,27 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatPossessive(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return 'Senior Spring Scrapbook';
+      return clean.endsWith('s') || clean.endsWith('S') ? `${clean}’ Senior Spring` : `${clean}’s Senior Spring`;
+    }
+
+    function updateBookplateHeader() {
+      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
+      if (state.isHost && hostPin) {
+        const hostName = (els.authorInput.value || 'Raghav').trim() || 'Raghav';
+        els.bookplateTagText.textContent = 'Host Edition • IU ’27';
+        els.bookplateTitle.textContent = formatPossessive(hostName);
+      } else if (state.inviteName && state.inviteToken) {
+        els.bookplateTagText.textContent = 'Invited Contributor • IU ’27';
+        els.bookplateTitle.textContent = formatPossessive(state.inviteName);
+      } else {
+        els.bookplateTagText.textContent = 'Shared Scrapbook • IU ’27';
+        els.bookplateTitle.textContent = 'Senior Spring Scrapbook';
+      }
+    }
+
     function getVisibleMemories() {
       if (state.isHost) return state.memories;
       return state.memories.filter(m => String(m.visibility || 'public').toLowerCase() !== 'private');
@@ -1564,9 +1605,10 @@
     function syncRoleUI() {
       const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
       if (state.isHost && hostPin) {
+        const hostName = (els.authorInput.value || 'Raghav').trim() || 'Raghav';
         els.hostBtnIcon.setAttribute('href', '#ico-crown');
-        els.hostBtnText.textContent = 'Raghav';
-        els.whoLabel.textContent = 'Raghav (Host)';
+        els.hostBtnText.textContent = hostName;
+        els.whoLabel.textContent = `${hostName} (Host)`;
         els.inviteTokenField.style.display = 'none';
         els.hostAuthorField.style.display = 'block';
         els.hostVisibilityField.style.display = 'block';
@@ -1580,6 +1622,7 @@
           ? `${state.inviteName}`
           : 'Reader';
       }
+      updateBookplateHeader();
     }
 
     function initFromUrl() {
@@ -1823,7 +1866,6 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
       } catch {
-        // Fallback if Drive image CORS blocks canvas read
         const a = document.createElement('a');
         a.href = item.imageUrl;
         a.download = filename;
@@ -1851,7 +1893,7 @@
         `;
       } else {
         card.className = 'index-card';
-        card.innerHTML = `<p class="caption" style="margin-top:0;">${escapeHtml(item.caption || 'Field note')}</p>`;
+        card.innerHTML = `<p class="caption">${escapeHtml(item.caption || 'Field note')}</p>`;
       }
 
       const stamps = document.createElement('div');
@@ -2065,6 +2107,8 @@
       }
     }
 
+    els.authorInput.addEventListener('input', syncRoleUI);
+
     els.cropRatioGroup.addEventListener('click', e => {
       const btn = e.target.closest('button[data-ratio]');
       if (!btn) return;
@@ -2206,7 +2250,7 @@
       try {
         await navigator.share({
           title: 'Senior Spring Scrapbook — IU ’27',
-          text: 'Your personal invite to Raghav’s Senior Spring Scrapbook:',
+          text: 'Your personal invite to the Senior Spring Scrapbook:',
           url: state.latestInviteUrl
         });
       } catch {}
