@@ -6,23 +6,25 @@
   <title>Senior Spring Scrapbook — IU ’27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --crimson: #990000;
-      --crimson-dark: #680000;
-      --leather: #3a1212;
-      --cream: #f4ecdc;
-      --paper: #fcf9f2;
-      --paper-left: #faf5ea;
-      --paper-line: rgba(140, 118, 92, 0.16);
-      --margin-red: rgba(176, 42, 42, 0.24);
-      --ink: #241d18;
-      --muted: #6d6157;
-      --tape: rgba(235, 214, 162, 0.82);
-      --border: #dfd3be;
-      --gold: #c99a45;
-      --shadow: 0 18px 42px rgba(24, 14, 10, 0.26);
+      --crimson-dark: #6b0000;
+      --crimson-soft: rgba(153, 0, 0, 0.09);
+      --parchment: #fbf7ef;
+      --linen: #efe6d5;
+      --paper: #fffdf8;
+      --paper-left: #f7f1e5;
+      --paper-line: rgba(132, 108, 82, 0.12);
+      --margin-red: rgba(153, 0, 0, 0.16);
+      --ink: #241c17;
+      --muted: #6c5f54;
+      --tape: rgba(232, 211, 162, 0.78);
+      --border: #dfd2bc;
+      --cream-line: #e8dac0;
+      --shadow-soft: 0 12px 30px rgba(36, 24, 16, 0.09);
+      --shadow-card: 0 10px 24px rgba(36, 24, 16, 0.11);
     }
 
     * { box-sizing: border-box; }
@@ -36,34 +38,49 @@
 
     body {
       background:
-        radial-gradient(circle at 20% 0%, rgba(153, 0, 0, 0.12), transparent 45%),
-        radial-gradient(circle at 80% 100%, rgba(92, 58, 28, 0.14), transparent 50%),
-        #2b1e19;
+        radial-gradient(circle at 15% 0%, rgba(153, 0, 0, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 100%, rgba(120, 82, 46, 0.09), transparent 48%),
+        var(--linen);
       color: var(--ink);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Full-width Top Ribbon */
+    .iu-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .iu-icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Top Bar */
     header {
       width: 100%;
-      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
-      color: #fff8ee;
-      padding: 14px 24px;
-      border-bottom: 3px solid #e7d8b8;
+      background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: var(--paper);
+      padding: 13px clamp(16px, 3vw, 32px);
+      border-bottom: 2px solid var(--cream-line);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 16px rgba(42, 10, 10, 0.18);
     }
 
     .header-inner {
-      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 12px 18px;
       align-items: center;
       justify-content: space-between;
     }
@@ -72,23 +89,26 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand h1 {
       margin: 0;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-      letter-spacing: -0.01em;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
     }
 
-    .brand p {
-      margin: 0;
-      font-size: 0.88rem;
+    .brand-tag {
       font-family: 'IBM Plex Mono', monospace;
-      letter-spacing: 0.06em;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 248, 238, 0.9);
+      color: #f4e6cb;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 230, 203, 0.35);
     }
 
     .header-actions {
@@ -101,51 +121,75 @@
     button, input, select, textarea { font-family: inherit; }
 
     .btn {
-      border: 1px solid rgba(255, 248, 238, 0.35);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff8ee;
-      padding: 8px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255, 253, 248, 0.32);
+      background: rgba(255, 253, 248, 0.12);
+      color: var(--paper);
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
       white-space: nowrap;
     }
 
-    .btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
-    .btn-locked { opacity: 0.88; border-style: dashed; }
-
-    .btn-primary {
-      background: #fff8ee;
-      color: var(--crimson-dark);
-      border-color: #fff8ee;
+    .btn:hover {
+      background: rgba(255, 253, 248, 0.22);
+      transform: translateY(-1px);
     }
 
-    .btn-primary:hover { background: #f3e6cf; }
+    .btn-locked {
+      opacity: 0.9;
+      border-style: dashed;
+    }
+
+    .btn-primary {
+      background: var(--paper);
+      color: var(--crimson-dark);
+      border-color: var(--paper);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #f5ebd8;
+    }
 
     .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--paper);
       color: var(--ink);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(153, 0, 0, 0.38);
+      background: #fdf8ee;
     }
 
     .btn-ghost.active {
       background: var(--crimson);
-      color: #fff8ee;
+      color: var(--paper);
       border-color: var(--crimson);
     }
 
-    /* Full-Width Book Desk */
+    /* Main Desk */
     .desk {
       width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
       flex: 1;
-      padding: 18px 20px 32px;
+      padding: clamp(14px, 2.4vw, 28px) clamp(12px, 2.4vw, 26px) 36px;
       display: flex;
       flex-direction: column;
     }
@@ -153,11 +197,11 @@
     .book-cover {
       width: 100%;
       flex: 1;
-      background: linear-gradient(145deg, #4a1616, var(--leather));
-      border: 2px solid #6b2b2b;
-      border-radius: 20px;
-      padding: 12px;
-      box-shadow: var(--shadow), inset 0 0 0 1px rgba(231, 216, 184, 0.22);
+      background: #e6dac4;
+      border: 1px solid #d4c3a4;
+      border-radius: 22px;
+      padding: clamp(8px, 1.2vw, 14px);
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
     }
@@ -166,12 +210,12 @@
       width: 100%;
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(320px, 410px) 1fr;
-      border-radius: 14px;
+      grid-template-columns: minmax(290px, 350px) 1fr;
+      border-radius: 15px;
       overflow: hidden;
       position: relative;
       background: var(--paper);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
     }
 
     .open-book::after {
@@ -179,54 +223,53 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 410px;
-      width: 28px;
+      left: 350px;
+      width: 22px;
       transform: translateX(-50%);
       background: linear-gradient(
         90deg,
-        rgba(36, 24, 16, 0.02) 0%,
-        rgba(36, 24, 16, 0.16) 46%,
-        rgba(20, 12, 8, 0.34) 50%,
-        rgba(36, 24, 16, 0.16) 54%,
-        rgba(36, 24, 16, 0.02) 100%
+        rgba(36, 28, 23, 0) 0%,
+        rgba(36, 28, 23, 0.08) 50%,
+        rgba(36, 28, 23, 0) 100%
       );
       pointer-events: none;
       z-index: 10;
     }
 
-    /* Left Page */
+    /* Left Sidebar / Margin Notes */
     .page-left {
-      background:
-        radial-gradient(circle at top left, rgba(153, 0, 0, 0.05), transparent 55%),
-        var(--paper-left);
-      border-right: 1px solid #d8cab0;
-      padding: 22px 24px 26px;
+      background: var(--page-left);
+      border-right: 1px solid var(--border);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .bookplate {
-      border: 1.5px solid #cbb894;
-      background: #fffdf8;
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 4px 12px rgba(36, 29, 24, 0.05);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
     }
 
     .bookplate-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--crimson);
       font-weight: 600;
     }
 
     .bookplate h2 {
-      margin: 4px 0 2px;
+      margin: 6px 0 3px;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
+      font-weight: 600;
     }
 
     .who-row {
@@ -234,53 +277,61 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 11px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
     .who-row button {
       border: none;
       background: none;
       color: var(--crimson);
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
       padding: 0;
     }
 
     .countdown-card {
-      background: linear-gradient(145deg, #7c0000, #990000);
-      color: #fff8ee;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
       border-radius: 14px;
-      padding: 16px;
-      border: 1px solid #e7d8b8;
-      box-shadow: 0 8px 20px rgba(104, 0, 0, 0.22);
+      padding: 14px 16px;
     }
 
     .countdown-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 248, 238, 0.85);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.69rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .countdown-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 6px;
       margin-top: 10px;
     }
 
     .cd-unit {
-      background: rgba(20, 6, 6, 0.34);
-      border: 1px solid rgba(255, 248, 238, 0.2);
+      background: var(--page-left);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 4px;
       text-align: center;
@@ -289,25 +340,25 @@
     .cd-num {
       display: block;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.32rem;
       font-weight: 700;
       line-height: 1.1;
+      color: var(--crimson-dark);
       font-variant-numeric: tabular-nums;
     }
 
     .cd-txt {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      opacity: 0.82;
+      color: var(--muted);
     }
 
     .calendar-card {
-      background: #fffdf8;
+      background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      box-shadow: 0 4px 12px rgba(36, 29, 24, 0.05);
     }
 
     .cal-header {
@@ -319,16 +370,16 @@
 
     .cal-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 600;
     }
 
     .cal-nav { display: flex; gap: 4px; }
 
     .cal-nav button {
       border: 1px solid var(--border);
-      background: var(--paper-left);
-      color: var(--ink);
+      background: var(--page-left);
+      color: var(--crimson);
       border-radius: 8px;
       width: 28px;
       height: 28px;
@@ -345,7 +396,7 @@
 
     .cal-weekdays span {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--muted);
       padding-bottom: 4px;
     }
@@ -356,7 +407,7 @@
       background: transparent;
       border-radius: 50%;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink);
       cursor: pointer;
       display: flex;
@@ -367,30 +418,27 @@
     }
 
     .cal-day:hover:not(.empty) {
-      background: #f1e6d2;
+      background: var(--crimson-soft);
       transform: scale(1.06);
     }
 
     .cal-day.empty { cursor: default; }
 
-    /* Red circle around any date with at least one visible post */
     .cal-day.has-entries {
       border: 2px solid var(--crimson);
       background: rgba(153, 0, 0, 0.08);
       color: var(--crimson-dark);
       font-weight: 700;
-      box-shadow: 0 0 0 1px rgba(153, 0, 0, 0.12);
     }
 
     .cal-day.selected {
       background: var(--crimson) !important;
-      color: #fff8ee !important;
+      color: var(--paper) !important;
       border-color: var(--crimson) !important;
-      font-weight: 700;
     }
 
     .cal-day.grad-day:not(.has-entries):not(.selected) {
-      border: 1.5px dashed var(--gold);
+      border: 1.5px dashed rgba(153, 0, 0, 0.45);
     }
 
     .cal-legend {
@@ -401,7 +449,7 @@
       padding-top: 8px;
       border-top: 1px dashed var(--border);
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--muted);
     }
 
@@ -413,33 +461,33 @@
       border: 2px solid var(--crimson);
       background: rgba(153, 0, 0, 0.08);
       vertical-align: middle;
-      margin-right: 4px;
+      margin-right: 5px;
     }
 
     .cal-clear-btn {
       border: none;
       background: none;
       color: var(--crimson);
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       padding: 0;
     }
 
-    /* Right Page */
+    /* Main Scrapbook Spread */
     .page-right {
       background: var(--paper);
       background-image:
-        linear-gradient(90deg, transparent 48px, var(--margin-red) 48px, var(--margin-red) 50px, transparent 50px),
+        linear-gradient(90deg, transparent 42px, var(--margin-red) 42px, var(--margin-red) 43.5px, transparent 43.5px),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 31px,
-          var(--paper-line) 31px,
-          var(--paper-line) 32px
+          transparent 33px,
+          var(--paper-line) 33px,
+          var(--paper-line) 34px
         );
-      padding: 22px 28px 34px 68px;
+      padding: clamp(18px, 2.8vw, 28px) clamp(16px, 3vw, 34px) 38px clamp(44px, 5vw, 62px);
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -448,12 +496,12 @@
     .page-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 2px dashed rgba(109, 97, 87, 0.25);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .control-cluster {
@@ -464,19 +512,19 @@
     }
 
     .page-controls select {
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--paper);
       font-size: 0.8rem;
       color: var(--ink);
     }
 
     .status-strip {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .day-jump {
@@ -484,24 +532,25 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
     }
 
     .day-chip {
       flex: 0 0 auto;
       border: 1px solid var(--border);
-      background: #fffdf8;
+      background: var(--page-left);
       color: var(--muted);
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       cursor: pointer;
     }
 
     .day-chip.active {
       background: var(--crimson);
-      color: #fff8ee;
+      color: var(--paper);
       border-color: var(--crimson);
     }
 
@@ -510,8 +559,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
-      background: rgba(255, 253, 248, 0.9);
+      margin-bottom: 18px;
+      background: var(--page-left);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 12px;
@@ -525,54 +574,58 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .spread-date {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.4rem;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 600;
       margin: 0;
       color: var(--ink);
     }
 
     .spread-meta {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
     .entries-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+      gap: clamp(18px, 2.5vw, 28px);
       align-items: start;
     }
 
     .polaroid {
       position: relative;
-      background: #fffdf8;
-      padding: 12px 12px 16px;
-      border: 1px solid #e3d8c3;
-      box-shadow: 0 8px 20px rgba(36, 29, 24, 0.12);
-      border-radius: 4px;
-      transition: transform 0.15s ease;
+      background: var(--paper);
+      padding: 13px 13px 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .polaroid:nth-child(odd) { transform: rotate(-1deg); }
-    .polaroid:nth-child(even) { transform: rotate(1.1deg); }
-    .polaroid:hover { transform: rotate(0deg) translateY(-2px); z-index: 2; }
+    .polaroid:nth-child(odd) { transform: rotate(-0.6deg); }
+    .polaroid:nth-child(even) { transform: rotate(0.7deg); }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 16px 30px rgba(36, 24, 16, 0.15);
+      z-index: 2;
+    }
 
     .tape {
       position: absolute;
-      top: -10px;
+      top: -9px;
       left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 82px;
-      height: 22px;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 76px;
+      height: 20px;
       background: var(--tape);
-      border-left: 1px dashed rgba(120, 95, 55, 0.25);
-      border-right: 1px dashed rgba(120, 95, 55, 0.25);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      border-left: 1px dashed rgba(120, 95, 55, 0.24);
+      border-right: 1px dashed rgba(120, 95, 55, 0.24);
       z-index: 2;
     }
 
@@ -580,38 +633,48 @@
       position: relative;
       width: 100%;
       overflow: hidden;
-      background: #1d1916;
-      border-radius: 2px;
+      background: #231c18;
+      border-radius: 5px;
     }
 
     .photo-wrap img {
       width: 100%;
       height: auto;
-      max-height: 460px;
+      max-height: 520px;
       object-fit: contain;
       display: block;
     }
 
-    .film-kodak-gold { filter: contrast(1.06) saturate(1.22) sepia(0.16) brightness(1.03); }
-    .film-classic-chrome { filter: contrast(1.08) saturate(0.72) brightness(0.99); }
-    .film-bw { filter: grayscale(1) contrast(1.25) brightness(0.98); }
+    /* Film Stocks */
+    .film-portra-400 {
+      filter: contrast(0.97) saturate(1.06) sepia(0.09) brightness(1.05);
+    }
+    .film-kodak-gold {
+      filter: contrast(1.06) saturate(1.22) sepia(0.16) brightness(1.03);
+    }
+    .film-classic-chrome {
+      filter: contrast(1.08) saturate(0.72) brightness(0.99);
+    }
+    .film-bw {
+      filter: grayscale(1) contrast(1.25) brightness(0.98);
+    }
 
     .index-card {
       position: relative;
-      background: #fff9e6;
+      background: #fff9eb;
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px,
-        transparent 25px,
-        rgba(84, 122, 165, 0.22) 25px,
-        rgba(84, 122, 165, 0.22) 26px
+        transparent 27px,
+        rgba(153, 0, 0, 0.08) 27px,
+        rgba(153, 0, 0, 0.08) 28px
       );
-      border: 1px solid #e6d7b1;
-      border-top: 10px solid var(--crimson);
-      border-radius: 6px;
+      border: 1px solid #e4d5b6;
+      border-top: 6px solid var(--crimson);
+      border-radius: 8px;
       padding: 18px 16px 16px;
-      box-shadow: 0 6px 16px rgba(36, 29, 24, 0.09);
-      min-height: 180px;
+      box-shadow: var(--shadow-card);
+      min-height: 185px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -619,8 +682,8 @@
 
     .caption {
       font-family: 'Caveat', cursive;
-      font-size: 1.4rem;
-      line-height: 1.25;
+      font-size: 1.45rem;
+      line-height: 1.24;
       color: var(--ink);
       margin: 12px 0 8px;
     }
@@ -634,46 +697,63 @@
     }
 
     .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 3px 7px;
-      border-radius: 4px;
-      border: 1.5px solid currentColor;
+      border-radius: 5px;
+      border: 1px solid currentColor;
     }
 
-    .stamp-author { color: var(--crimson); }
-    .stamp-host { color: #1b4332; background: rgba(27, 67, 50, 0.06); }
-    .stamp-private { color: #4a1616; background: rgba(153, 0, 0, 0.1); }
-    .stamp-meta { color: var(--muted); border-color: rgba(109, 97, 87, 0.45); }
-    .stamp-pin { color: #8c5300; border-color: #8c5300; background: rgba(255, 193, 7, 0.16); }
+    .stamp-author { color: var(--crimson); background: rgba(153, 0, 0, 0.05); }
+    .stamp-host { color: var(--crimson-dark); background: rgba(153, 0, 0, 0.09); }
+    .stamp-private { color: #6b0000; background: rgba(153, 0, 0, 0.13); }
+    .stamp-meta { color: var(--muted); border-color: rgba(108, 95, 84, 0.35); }
+    .stamp-pin { color: var(--crimson); background: rgba(153, 0, 0, 0.08); }
 
-    .mod-bar {
+    .card-actions, .mod-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 10px;
-      padding-top: 8px;
+      padding-top: 9px;
       border-top: 1px dashed var(--border);
     }
 
     .mod-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 0.72rem;
-      padding: 4px 8px;
-      border-radius: 6px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--paper);
       cursor: pointer;
       color: var(--ink);
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
 
-    .mod-btn.danger { color: var(--crimson-dark); border-color: rgba(153, 0, 0, 0.35); }
+    .mod-btn:hover {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+    }
 
-    /* Crop Controls in Upload Modal */
+    .mod-btn.danger {
+      color: var(--crimson-dark);
+      border-color: rgba(153, 0, 0, 0.32);
+    }
+
+    /* Crop Controls */
     .crop-controls {
       margin-top: 10px;
-      background: #fffdf8;
+      background: var(--page-left);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -689,18 +769,18 @@
 
     .crop-pill {
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--paper);
       color: var(--ink);
       border-radius: 999px;
       padding: 5px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .crop-pill.active {
       background: var(--crimson);
-      color: #fff8ee;
+      color: var(--paper);
       border-color: var(--crimson);
     }
 
@@ -714,7 +794,7 @@
     .crop-slider-wrap label {
       display: block;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--muted);
       margin-bottom: 3px;
     }
@@ -728,7 +808,7 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 18, 14, 0.65);
+      background: rgba(30, 20, 15, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -745,7 +825,7 @@
       border-radius: 16px;
       padding: 22px;
       border: 1px solid var(--border);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 22px 50px rgba(24, 14, 10, 0.28);
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -753,7 +833,9 @@
     .modal h2 {
       margin: 0 0 14px;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .field { margin-bottom: 12px; }
@@ -777,6 +859,7 @@
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.92rem;
+      color: var(--ink);
     }
 
     .link-box {
@@ -801,7 +884,7 @@
     }
 
     .invite-row {
-      background: #fffdf8;
+      background: var(--page-left);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
@@ -820,8 +903,8 @@
     }
 
     .vault-box {
-      background: #fff8ee;
-      border: 2px dashed var(--crimson);
+      background: var(--page-left);
+      border: 1.5px dashed var(--crimson);
       border-radius: 12px;
       padding: 18px;
       text-align: center;
@@ -830,7 +913,7 @@
 
     .vault-countdown {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       color: var(--crimson-dark);
       margin: 6px 0;
     }
@@ -854,9 +937,7 @@
       touch-action: none;
     }
 
-    .preview-box canvas:active {
-      cursor: grabbing;
-    }
+    .preview-box canvas:active { cursor: grabbing; }
 
     .modal-footer {
       display: flex;
@@ -868,47 +949,42 @@
 
     .print-blocked-msg { display: none; }
 
-    @media (max-width: 920px) {
-      header { padding: 12px 14px; }
-      .desk { padding: 10px 10px 24px; }
-      .book-cover { padding: 8px; border-radius: 16px; }
+    @media (max-width: 960px) {
       .open-book { grid-template-columns: 1fr; }
       .open-book::after { display: none; }
       .page-left {
         border-right: none;
-        border-bottom: 3px double #cbb894;
+        border-bottom: 1px solid var(--border);
         padding: 16px;
       }
       .page-right {
-        padding: 18px 14px 26px 24px;
+        padding: 18px 14px 28px 26px;
         background-image:
-          linear-gradient(90deg, transparent 14px, var(--margin-red) 14px, var(--margin-red) 16px, transparent 16px),
+          linear-gradient(90deg, transparent 15px, var(--margin-red) 15px, var(--margin-red) 16.5px, transparent 16.5px),
           repeating-linear-gradient(
             to bottom,
             transparent 0px,
-            transparent 31px,
-            var(--paper-line) 31px,
-            var(--paper-line) 32px
+            transparent 33px,
+            var(--paper-line) 33px,
+            var(--paper-line) 34px
           );
       }
-      .entries-grid { grid-template-columns: 1fr; }
       .polaroid:nth-child(odd),
       .polaroid:nth-child(even) { transform: rotate(0deg); }
+      .crop-sliders { grid-template-columns: 1fr; }
     }
 
     @media print {
       body.export-locked .desk,
       body.export-locked header,
-      body.export-locked .backdrop {
-        display: none !important;
-      }
+      body.export-locked .backdrop { display: none !important; }
       body.export-locked .print-blocked-msg {
         display: block !important;
         padding: 48px 24px;
         text-align: center;
         font-family: 'Fraunces', Georgia, serif;
         font-size: 1.4rem;
-        color: #6e0000;
+        color: var(--crimson-dark);
       }
       body:not(.export-locked) { background: #fff; }
       body:not(.export-locked) header { position: static; box-shadow: none; }
@@ -918,45 +994,113 @@
       body:not(.export-locked) .day-jump,
       body:not(.export-locked) .flip-nav,
       body:not(.export-locked) .status-strip,
+      body:not(.export-locked) .card-actions,
       body:not(.export-locked) .mod-bar,
-      body:not(.export-locked) .backdrop {
-        display: none !important;
-      }
-      body:not(.export-locked) .book-cover {
+      body:not(.export-locked) .backdrop { display: none !important; }
+      body:not(.export-locked) .book-cover,
+      body:not(.export-locked) .open-book {
         background: none;
         border: none;
         padding: 0;
         box-shadow: none;
-      }
-      body:not(.export-locked) .open-book {
         display: block;
-        box-shadow: none;
       }
       body:not(.export-locked) .open-book::after { display: none; }
       body:not(.export-locked) .polaroid,
       body:not(.export-locked) .index-card {
         box-shadow: none;
+        transform: none !important;
         break-inside: avoid;
       }
     }
   </style>
 </head>
 <body class="export-locked">
+  <!-- Shared IU-colored SVG Icon Definitions -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </symbol>
+      <symbol id="ico-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" />
+        <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+      </symbol>
+      <symbol id="ico-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </symbol>
+      <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </symbol>
+      <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 6s3-2 10-2 10 2 10 2v13s-3-1.5-10-1.5S2 19 2 19V6z" />
+        <line x1="12" y1="4" x2="12" y2="17.5" />
+      </symbol>
+      <symbol id="ico-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="5" rx="1.5" />
+        <rect x="3" y="11" width="18" height="5" rx="1.5" />
+        <line x1="3" y1="20" x2="21" y2="20" />
+      </symbol>
+      <symbol id="ico-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10L12 5 2 10l10 5 10-5z" />
+        <path d="M6 12v5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5" />
+      </symbol>
+      <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </symbol>
+      <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 17v5" />
+        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+      </symbol>
+      <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </symbol>
+      <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+      </symbol>
+      <symbol id="ico-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z" />
+      </symbol>
+    </defs>
+  </svg>
+
   <div class="print-blocked-msg">
-    🔒 Senior Spring Scrapbook (IU ’27) is sealed until Graduation Day (May 8, 2027).
+    Senior Spring Scrapbook (IU ’27) is sealed until Graduation Day (May 8, 2027).
   </div>
 
   <header>
     <div class="header-inner">
       <div class="brand">
         <h1>Senior Spring Scrapbook</h1>
-        <p>IU ’27</p>
+        <span class="brand-tag">IU ’27</span>
       </div>
       <div class="header-actions">
-        <button class="btn btn-locked" id="exportBtn" type="button">🔒 Export (Unlocks May 8, 2027)</button>
-        <button class="btn" id="openInviteBtn" type="button">🔗 Invite Friends</button>
-        <button class="btn" id="hostBtn" type="button">🔒 Host PIN</button>
-        <button class="btn btn-primary" id="openAddBtn" type="button">+ Add Memory</button>
+        <button class="btn btn-locked" id="exportBtn" type="button">
+          <svg class="iu-icon" aria-hidden="true"><use href="#ico-lock" /></svg>
+          <span id="exportBtnText">Export (Unlocks May 8, 2027)</span>
+        </button>
+        <button class="btn" id="openInviteBtn" type="button">
+          <svg class="iu-icon" aria-hidden="true"><use href="#ico-link" /></svg>
+          Invite Friends
+        </button>
+        <button class="btn" id="hostBtn" type="button">
+          <svg class="iu-icon" id="hostBtnIcon" aria-hidden="true"><use href="#ico-lock" /></svg>
+          <span id="hostBtnText">Host PIN</span>
+        </button>
+        <button class="btn btn-primary" id="openAddBtn" type="button">
+          <svg class="iu-icon" aria-hidden="true"><use href="#ico-plus" /></svg>
+          Add Memory
+        </button>
       </div>
     </div>
   </header>
@@ -964,21 +1108,27 @@
   <div class="desk">
     <div class="book-cover">
       <div class="open-book">
-        <!-- LEFT PAGE -->
+        <!-- Left Margin Column -->
         <aside class="page-left">
           <div class="bookplate">
-            <div class="bookplate-tag">Ex Libris • IU ’27</div>
+            <div class="bookplate-tag">
+              <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-book" /></svg>
+              Ex Libris • IU ’27
+            </div>
             <h2>Raghav’s Final Semester</h2>
             <div class="spread-meta" id="bookStats">0 memories collected</div>
             <div class="who-row">
-              <span>Viewing as: <strong id="whoLabel">Reader (View Only)</strong></span>
+              <span>Viewing: <strong id="whoLabel">Reader</strong></span>
               <button type="button" id="changeWhoBtn">(invite / code)</button>
             </div>
           </div>
 
           <div class="countdown-card">
             <div class="countdown-label">
-              <span>🎓 Countdown to Graduation</span>
+              <span class="countdown-title">
+                <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-cap" /></svg>
+                Graduation
+              </span>
               <span id="gradDateBadge">May 8, 2027</span>
             </div>
             <div class="countdown-grid">
@@ -988,15 +1138,15 @@
               </div>
               <div class="cd-unit">
                 <span class="cd-num" id="cdHours">--</span>
-                <span class="cd-txt">Hours</span>
+                <span class="cd-txt">Hrs</span>
               </div>
               <div class="cd-unit">
                 <span class="cd-num" id="cdMins">--</span>
-                <span class="cd-txt">Mins</span>
+                <span class="cd-txt">Min</span>
               </div>
               <div class="cd-unit">
                 <span class="cd-num" id="cdSecs">--</span>
-                <span class="cd-txt">Secs</span>
+                <span class="cd-txt">Sec</span>
               </div>
             </div>
           </div>
@@ -1014,18 +1164,24 @@
             </div>
             <div class="cal-days" id="calDaysGrid"></div>
             <div class="cal-legend">
-              <span><span class="legend-circle"></span>Circle = saved memory</span>
-              <button type="button" class="cal-clear-btn" id="calClearFilterBtn" style="display:none;">Show all dates</button>
+              <span><span class="legend-circle"></span>Circle = memory</span>
+              <button type="button" class="cal-clear-btn" id="calClearFilterBtn" style="display:none;">All dates</button>
             </div>
           </div>
         </aside>
 
-        <!-- RIGHT PAGE -->
+        <!-- Right Scrapbook Spread -->
         <section class="page-right">
           <div class="page-controls">
             <div class="control-cluster">
-              <button class="btn-ghost active" id="viewFlipBtn" type="button">📖 Book Page</button>
-              <button class="btn-ghost" id="viewAllBtn" type="button">📜 All Pages</button>
+              <button class="btn-ghost active" id="viewFlipBtn" type="button">
+                <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-book" /></svg>
+                Book Page
+              </button>
+              <button class="btn-ghost" id="viewAllBtn" type="button">
+                <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-stack" /></svg>
+                All Pages
+              </button>
               <select id="authorFilter" aria-label="Filter by person">
                 <option value="">Everyone</option>
               </select>
@@ -1039,9 +1195,9 @@
           <div class="day-jump" id="dayJump"></div>
 
           <div class="flip-nav" id="flipNav">
-            <button class="btn-ghost" id="prevDayBtn" type="button">← Older Page</button>
+            <button class="btn-ghost" id="prevDayBtn" type="button">← Older</button>
             <span class="spread-meta" id="flipCounter">Page 1 of 1</span>
-            <button class="btn-ghost" id="nextDayBtn" type="button">Newer Page →</button>
+            <button class="btn-ghost" id="nextDayBtn" type="button">Newer →</button>
           </div>
 
           <div id="scrapbookContainer"></div>
@@ -1053,12 +1209,12 @@
   <!-- Export Lock Modal -->
   <div class="backdrop" id="vaultModal" aria-hidden="true">
     <div class="modal">
-      <h2>🎓 Time Capsule Export Locked</h2>
+      <h2>Time Capsule Export Locked</h2>
       <div class="vault-box">
-        <div class="spread-meta">SEALED UNTIL IU BLOOMINGTON GRADUATION DAY</div>
+        <div class="spread-meta">SEALED UNTIL IU BLOOMINGTON GRADUATION</div>
         <div class="vault-countdown" id="vaultCountdownText">May 8, 2027</div>
         <p style="margin:8px 0 0; font-size:0.9rem; color:var(--muted);">
-          Keep adding photos and notes all semester. On Graduation Day, the full printable PDF yearbook export unlocks automatically.
+          Keep adding photos and notes all semester. On Graduation Day, the full printable yearbook export unlocks automatically.
         </p>
       </div>
       <div class="modal-footer">
@@ -1067,7 +1223,7 @@
     </div>
   </div>
 
-  <!-- Per-Person Invite Manager Modal -->
+  <!-- Invite Manager Modal -->
   <div class="backdrop" id="inviteModal" aria-hidden="true">
     <div class="modal">
       <h2>Personal Invite Links</h2>
@@ -1075,16 +1231,13 @@
         <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">
           Create a named invite link with a unique verification code for each friend.
         </p>
-
         <div class="field">
           <label for="inviteNameInput">Friend’s Name</label>
           <input id="inviteNameInput" type="text" placeholder="e.g., Jake" />
         </div>
-
         <div class="modal-footer" style="margin-top:6px; margin-bottom:12px;">
           <button type="button" class="btn-primary btn" id="generateInviteBtn">Generate Personal Link</button>
         </div>
-
         <div id="latestInviteBox" style="display:none;" class="field">
           <label>Latest Invite Link &amp; Verification Code</label>
           <div class="link-box" id="inviteLinkPreview"></div>
@@ -1093,16 +1246,13 @@
             <button type="button" class="btn-primary btn" id="copyInviteBtn">Copy Link</button>
           </div>
         </div>
-
         <div class="invite-list" id="inviteListContainer"></div>
       </div>
-
       <div id="inviteGuestSection">
         <p style="font-size:0.92rem; color:var(--muted); margin-top:0;">
-          Anyone can view public pages, but only people invited by Raghav can post. Ask Raghav to generate your personal invite link with your verification code.
+          Anyone can view public pages, and friends with a personal invite link can add memories.
         </p>
       </div>
-
       <div class="modal-footer">
         <button type="button" class="btn-ghost" id="closeInviteBtn">Close</button>
       </div>
@@ -1115,61 +1265,54 @@
       <h2>Add to Senior Spring Scrapbook</h2>
       <form id="memoryForm">
         <div class="field" id="inviteTokenField">
-          <label for="tokenInput">Your Personal Verification Code (from Raghav’s invite link)</label>
+          <label for="tokenInput">Personal Verification Code</label>
           <input id="tokenInput" type="text" placeholder="e.g., A7K9-M4P2" />
         </div>
-
         <div class="field" id="hostAuthorField" style="display:none;">
           <label for="authorInput">Host Name</label>
           <input id="authorInput" type="text" value="Raghav" />
         </div>
-
         <div class="field" id="hostVisibilityField" style="display:none;">
           <label>
             <input type="checkbox" id="privateHostCheck" checked />
-            🔒 Private (Raghav only — hidden from friends and public viewers)
+            Private (Raghav only — hidden from friends and public viewers)
           </label>
         </div>
-
         <div class="field">
-          <label for="dateInput">Date of Activity</label>
+          <label for="dateInput">Date</label>
           <input id="dateInput" name="activityDate" type="date" required />
         </div>
-
         <div class="field">
           <label for="locationInput">Location (optional)</label>
-          <input id="locationInput" type="text" name="location" placeholder="Kirkwood Ave, Nick’s, Broad Ripple…" />
+          <input id="locationInput" type="text" name="location" placeholder="Kirkwood Ave, Nick’s, Dunn’s Woods…" />
         </div>
-
         <div class="field">
           <label for="questInput">Side Quest Tag (optional)</label>
-          <input id="questInput" type="text" name="questTag" placeholder="e.g., Sink the Biz, 4th St Crawl" />
+          <input id="questInput" type="text" name="questTag" placeholder="e.g., Sink the Biz, Little 500" />
         </div>
-
         <div class="field">
-          <label for="captionInput">Note / Caption</label>
+          <label for="captionInput">Note</label>
           <textarea id="captionInput" name="caption" rows="3" placeholder="What happened?"></textarea>
         </div>
-
         <div class="field">
-          <label for="photoInput">Photo (optional — leave blank for a lined index card)</label>
+          <label for="photoInput">Photo (optional — leave blank for an index card)</label>
           <input id="photoInput" type="file" accept="image/*" />
 
           <div class="crop-controls" id="cropControls">
-            <label style="margin-bottom:6px;">Orientation &amp; Aspect Ratio</label>
+            <label style="margin-bottom:6px;">Framing &amp; Ratio</label>
             <div class="crop-pills" id="cropRatioGroup">
               <button type="button" class="crop-pill active" data-ratio="portrait">Portrait (3:4)</button>
               <button type="button" class="crop-pill" data-ratio="landscape">Landscape (4:3)</button>
               <button type="button" class="crop-pill" data-ratio="square">Square (1:1)</button>
-              <button type="button" class="crop-pill" data-ratio="original">Full (Original)</button>
+              <button type="button" class="crop-pill" data-ratio="original">Full</button>
             </div>
             <div class="crop-sliders" id="cropSlidersRow">
               <div class="crop-slider-wrap">
-                <label for="cropXSlider">Horizontal Frame</label>
+                <label for="cropXSlider">Horizontal</label>
                 <input type="range" id="cropXSlider" min="0" max="100" value="50" />
               </div>
               <div class="crop-slider-wrap">
-                <label for="cropYSlider">Vertical Frame</label>
+                <label for="cropYSlider">Vertical</label>
                 <input type="range" id="cropYSlider" min="0" max="100" value="50" />
               </div>
             </div>
@@ -1180,26 +1323,24 @@
             <div id="previewHint" class="spread-meta">No photo selected</div>
           </div>
         </div>
-
         <div class="field">
-          <label for="filmPreset">Film Stock Effect</label>
+          <label for="filmPreset">Film Stock</label>
           <select id="filmPreset" name="filmPreset">
-            <option value="kodak-gold">Kodak Gold (Warm)</option>
+            <option value="portra-400">Kodak Portra 400 (Warm Natural)</option>
+            <option value="kodak-gold">Kodak Gold (Rich Warm)</option>
             <option value="classic-chrome">Classic Chrome (Muted)</option>
             <option value="bw">Ilford B&amp;W (High Contrast)</option>
           </select>
         </div>
-
         <div class="field">
           <label>
             <input type="checkbox" id="burnDateCheck" checked />
             Burn analog date stamp into photo corner
           </label>
         </div>
-
         <div class="modal-footer">
           <button type="button" class="btn-ghost" id="closeAddBtn">Cancel</button>
-          <button type="submit" class="btn-primary btn" id="submitMemoryBtn">Post to Scrapbook</button>
+          <button type="submit" class="btn-primary btn" id="submitMemoryBtn">Post Memory</button>
         </div>
       </form>
     </div>
@@ -1210,7 +1351,7 @@
     <div class="modal">
       <h2>Raghav’s Host Mode</h2>
       <div class="field">
-        <label for="hostPinInput">Enter Host PIN to unlock private entries, invites, and moderation</label>
+        <label for="hostPinInput">Host PIN</label>
         <input id="hostPinInput" type="password" autocomplete="off" placeholder="Enter Host PIN" />
       </div>
       <div class="modal-footer">
@@ -1278,10 +1419,13 @@
       calDaysGrid: document.getElementById('calDaysGrid'),
       calClearFilterBtn: document.getElementById('calClearFilterBtn'),
       exportBtn: document.getElementById('exportBtn'),
+      exportBtnText: document.getElementById('exportBtnText'),
       vaultModal: document.getElementById('vaultModal'),
       vaultCountdownText: document.getElementById('vaultCountdownText'),
       closeVaultBtn: document.getElementById('closeVaultBtn'),
       hostBtn: document.getElementById('hostBtn'),
+      hostBtnIcon: document.querySelector('#hostBtnIcon use'),
+      hostBtnText: document.getElementById('hostBtnText'),
       openInviteBtn: document.getElementById('openInviteBtn'),
       inviteModal: document.getElementById('inviteModal'),
       inviteHostSection: document.getElementById('inviteHostSection'),
@@ -1358,10 +1502,23 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Only expose private memories when Raghav is unlocked in Host Mode
     function getVisibleMemories() {
       if (state.isHost) return state.memories;
       return state.memories.filter(m => String(m.visibility || 'public').toLowerCase() !== 'private');
+    }
+
+    function filmCssFilter(preset) {
+      if (preset === 'classic-chrome') return 'contrast(1.08) saturate(0.72) brightness(0.99)';
+      if (preset === 'bw') return 'grayscale(1) contrast(1.25) brightness(0.98)';
+      if (preset === 'kodak-gold') return 'contrast(1.06) saturate(1.22) sepia(0.16) brightness(1.03)';
+      return 'contrast(0.97) saturate(1.06) sepia(0.09) brightness(1.05)';
+    }
+
+    function filmClass(preset) {
+      if (preset === 'classic-chrome') return 'film-classic-chrome';
+      if (preset === 'bw') return 'film-bw';
+      if (preset === 'kodak-gold') return 'film-kodak-gold';
+      return 'film-portra-400';
     }
 
     function startGraduationCountdown() {
@@ -1389,14 +1546,17 @@
     function updateExportLockUI() {
       const prettyDate = formatDisplayDate(state.gradDate);
       els.gradDateBadge.textContent = prettyDate;
+      const iconUse = document.querySelector('#exportBtn use');
       if (state.exportUnlocked) {
         document.body.classList.remove('export-locked');
         els.exportBtn.classList.remove('btn-locked');
-        els.exportBtn.textContent = '📖 Export Yearbook (PDF)';
+        if (iconUse) iconUse.setAttribute('href', '#ico-book');
+        els.exportBtnText.textContent = 'Export Yearbook';
       } else {
         document.body.classList.add('export-locked');
         els.exportBtn.classList.add('btn-locked');
-        els.exportBtn.textContent = `🔒 Export (Unlocks ${prettyDate})`;
+        if (iconUse) iconUse.setAttribute('href', '#ico-lock');
+        els.exportBtnText.textContent = `Export (${prettyDate})`;
         els.vaultCountdownText.textContent = prettyDate;
       }
     }
@@ -1404,21 +1564,21 @@
     function syncRoleUI() {
       const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
       if (state.isHost && hostPin) {
-        els.hostBtn.textContent = '👑 Raghav (Host)';
-        els.whoLabel.textContent = 'Raghav (Private Host)';
+        els.hostBtnIcon.setAttribute('href', '#ico-crown');
+        els.hostBtnText.textContent = 'Raghav';
+        els.whoLabel.textContent = 'Raghav (Host)';
         els.inviteTokenField.style.display = 'none';
         els.hostAuthorField.style.display = 'block';
         els.hostVisibilityField.style.display = 'block';
       } else {
-        els.hostBtn.textContent = '🔒 Host PIN';
+        els.hostBtnIcon.setAttribute('href', '#ico-lock');
+        els.hostBtnText.textContent = 'Host PIN';
         els.inviteTokenField.style.display = 'block';
         els.hostAuthorField.style.display = 'none';
         els.hostVisibilityField.style.display = 'none';
-        if (state.inviteName && state.inviteToken) {
-          els.whoLabel.textContent = `${state.inviteName} (Invited)`;
-        } else {
-          els.whoLabel.textContent = 'Reader (View Only)';
-        }
+        els.whoLabel.textContent = (state.inviteName && state.inviteToken)
+          ? `${state.inviteName}`
+          : 'Reader';
       }
     }
 
@@ -1426,13 +1586,11 @@
       const params = new URLSearchParams(window.location.search);
       const urlBy = (params.get('by') || '').trim();
       const urlToken = (params.get('token') || '').trim().toUpperCase();
-
       if (urlBy) localStorage.setItem(STORAGE_KEYS.inviteName, urlBy);
       if (urlToken) localStorage.setItem(STORAGE_KEYS.inviteToken, urlToken);
       if (urlBy || urlToken) {
         window.history.replaceState({}, '', window.location.origin + window.location.pathname);
       }
-
       state.inviteName = localStorage.getItem(STORAGE_KEYS.inviteName) || '';
       state.inviteToken = localStorage.getItem(STORAGE_KEYS.inviteToken) || '';
       els.tokenInput.value = state.inviteToken;
@@ -1466,8 +1624,7 @@
         btn.className = 'cal-day';
         btn.textContent = String(day);
 
-        const hasPosts = datesWithMemories.has(iso);
-        if (hasPosts) {
+        if (datesWithMemories.has(iso)) {
           btn.classList.add('has-entries');
           btn.title = `View posts from ${formatDisplayDate(iso)}`;
         }
@@ -1545,7 +1702,7 @@
     }
 
     async function loadFeed() {
-      els.statusBanner.textContent = 'Syncing memories from Senior Spring Scrapbook…';
+      els.statusBanner.textContent = 'Syncing memories…';
       const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
       const url = new URL(API_URL);
       if (hostPin) url.searchParams.set('hostPin', hostPin);
@@ -1594,10 +1751,10 @@
         const dayCount = new Set(visible.map(m => m.activityDate)).size;
         els.bookStats.textContent = `${visible.length} memories across ${dayCount} ${dayCount === 1 ? 'day' : 'days'}`;
         els.statusBanner.textContent = visible.length
-          ? `Open to ${visible.length} memories • Tap any red-circled calendar date on the left page to jump.`
-          : 'Blank first page — tap "+ Add Memory" to paste the first Polaroid or note.';
+          ? `${visible.length} memories • Tap any red-circled calendar date to jump.`
+          : 'Blank first page — tap "+ Add Memory" to add the first photo or note.';
       } catch (err) {
-        els.statusBanner.textContent = `Could not reach Apps Script feed (${err.message}).`;
+        els.statusBanner.textContent = `Could not reach feed (${err.message}).`;
         renderCalendar();
         renderScrapbook();
       }
@@ -1631,10 +1788,54 @@
       return Array.from(map.entries()).map(([date, items]) => ({ date, items }));
     }
 
-    function filmClass(preset) {
-      if (preset === 'classic-chrome') return 'film-classic-chrome';
-      if (preset === 'bw') return 'film-bw';
-      return 'film-kodak-gold';
+    async function downloadFilteredPhoto(item, btnEl) {
+      const originalText = btnEl.dataset.label || 'Download Photo';
+      btnEl.disabled = true;
+      btnEl.textContent = 'Saving…';
+
+      const safeDate = (item.activityDate || 'scrapbook').replace(/[^0-9-]/g, '');
+      const filename = `iu27-${safeDate}-${(item.id || 'photo').toString().slice(0, 8)}.jpg`;
+
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = item.imageUrl;
+        });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.filter = filmCssFilter(item.filmPreset);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+        if (!blob) throw new Error('Could not export image');
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      } catch {
+        // Fallback if Drive image CORS blocks canvas read
+        const a = document.createElement('a');
+        a.href = item.imageUrl;
+        a.download = filename;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } finally {
+        btnEl.disabled = false;
+        btnEl.innerHTML = `<svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-download" /></svg>${originalText}`;
+      }
     }
 
     function buildEntryCard(item) {
@@ -1656,22 +1857,41 @@
       const stamps = document.createElement('div');
       stamps.className = 'stamp-row';
       stamps.innerHTML = `
-        <span class="stamp stamp-author">Added by ${escapeHtml(item.author)}</span>
-        ${item.visibility === 'private' ? '<span class="stamp stamp-private">🔒 Private</span>' : ''}
+        <span class="stamp stamp-author">${escapeHtml(item.author)}</span>
+        ${item.visibility === 'private' ? '<span class="stamp stamp-private"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-lock" /></svg>Private</span>' : ''}
         ${item.role === 'host' ? '<span class="stamp stamp-host">Host</span>' : ''}
-        ${item.pinned ? '<span class="stamp stamp-pin">Pinned</span>' : ''}
+        ${item.pinned ? '<span class="stamp stamp-pin"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-pin" /></svg>Pinned</span>' : ''}
         ${item.location ? `<span class="stamp stamp-meta">${escapeHtml(item.location)}</span>` : ''}
         ${item.questTag ? `<span class="stamp stamp-meta">${escapeHtml(item.questTag)}</span>` : ''}
       `;
       card.appendChild(stamps);
 
+      if (item.imageUrl) {
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+        const dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'mod-btn';
+        dlBtn.dataset.label = 'Download Photo';
+        dlBtn.innerHTML = `<svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-download" /></svg>Download Photo`;
+        dlBtn.addEventListener('click', () => downloadFilteredPhoto(item, dlBtn));
+        actions.appendChild(dlBtn);
+        card.appendChild(actions);
+      }
+
       if (state.isHost) {
         const mod = document.createElement('div');
         mod.className = 'mod-bar';
         mod.innerHTML = `
-          <button type="button" class="mod-btn" data-action="togglePin" data-id="${escapeHtml(item.id)}">${item.pinned ? 'Unpin' : 'Pin'}</button>
-          <button type="button" class="mod-btn" data-action="toggleVisibility" data-id="${escapeHtml(item.id)}">${item.visibility === 'private' ? 'Make Public' : 'Make Private'}</button>
-          <button type="button" class="mod-btn danger" data-action="deleteMemory" data-id="${escapeHtml(item.id)}">Remove</button>
+          <button type="button" class="mod-btn" data-action="togglePin" data-id="${escapeHtml(item.id)}">
+            <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-pin" /></svg>${item.pinned ? 'Unpin' : 'Pin'}
+          </button>
+          <button type="button" class="mod-btn" data-action="toggleVisibility" data-id="${escapeHtml(item.id)}">
+            <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-eye-off" /></svg>${item.visibility === 'private' ? 'Make Public' : 'Make Private'}
+          </button>
+          <button type="button" class="mod-btn danger" data-action="deleteMemory" data-id="${escapeHtml(item.id)}">
+            <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-trash" /></svg>Remove
+          </button>
         `;
         mod.addEventListener('click', async e => {
           const btn = e.target.closest('button[data-action]');
@@ -1693,7 +1913,7 @@
         els.scrapbookContainer.innerHTML = `
           <div class="spread-section">
             <p class="spread-meta">${state.selectedDateFilter
-              ? `No entries saved for ${formatDisplayDate(state.selectedDateFilter)} yet — tap "+ Add Memory" to log this day.`
+              ? `No entries saved for ${formatDisplayDate(state.selectedDateFilter)} yet.`
               : 'No entries match this filter yet.'}</p>
           </div>`;
         return;
@@ -1766,11 +1986,7 @@
       const imgH = state.rawImage.height;
       const targetRatio = getTargetAspectRatio();
 
-      let sx = 0;
-      let sy = 0;
-      let sw = imgW;
-      let sh = imgH;
-
+      let sx = 0, sy = 0, sw = imgW, sh = imgH;
       if (targetRatio) {
         const imgRatio = imgW / imgH;
         if (imgRatio > targetRatio) {
@@ -1798,26 +2014,24 @@
       const ctx = canvas.getContext('2d');
 
       const preset = els.filmPreset.value;
-      if (preset === 'classic-chrome') ctx.filter = 'contrast(1.08) saturate(0.72) brightness(0.99)';
-      else if (preset === 'bw') ctx.filter = 'grayscale(1) contrast(1.25) brightness(0.98)';
-      else ctx.filter = 'contrast(1.06) saturate(1.22) sepia(0.16) brightness(1.03)';
-
+      ctx.filter = filmCssFilter(preset);
       ctx.drawImage(state.rawImage, sx, sy, sw, sh, 0, 0, w, h);
       ctx.filter = 'none';
 
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
+      const grainAmt = preset === 'portra-400' ? 12 : 18;
       for (let i = 0; i < d.length; i += 4) {
-        const grain = (Math.random() - 0.5) * 18;
+        const grain = (Math.random() - 0.5) * grainAmt;
         d[i] = Math.min(255, Math.max(0, d[i] + grain));
         d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + grain));
         d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + grain));
       }
       ctx.putImageData(imgData, 0, 0);
 
-      const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.72);
+      const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.36, w / 2, h / 2, Math.max(w, h) * 0.74);
       grad.addColorStop(0, 'rgba(0,0,0,0)');
-      grad.addColorStop(1, 'rgba(20,12,8,0.28)');
+      grad.addColorStop(1, 'rgba(28,18,12,0.22)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
@@ -1851,7 +2065,6 @@
       }
     }
 
-    // Crop controls & drag framing
     els.cropRatioGroup.addEventListener('click', e => {
       const btn = e.target.closest('button[data-ratio]');
       if (!btn) return;
@@ -1874,12 +2087,7 @@
     let dragState = null;
     els.filmCanvas.addEventListener('pointerdown', e => {
       if (!state.rawImage || !getTargetAspectRatio()) return;
-      dragState = {
-        x: e.clientX,
-        y: e.clientY,
-        startX: state.cropOffsetX,
-        startY: state.cropOffsetY
-      };
+      dragState = { x: e.clientX, y: e.clientY, startX: state.cropOffsetX, startY: state.cropOffsetY };
       els.filmCanvas.setPointerCapture(e.pointerId);
     });
 
@@ -1901,7 +2109,6 @@
       }
     });
 
-    // Calendar & navigation
     els.calPrevBtn.addEventListener('click', () => {
       state.calMonth -= 1;
       if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
@@ -1919,12 +2126,8 @@
       renderScrapbook();
     });
 
-    // Export
     els.exportBtn.addEventListener('click', async () => {
-      if (!state.exportUnlocked) {
-        els.vaultModal.classList.add('open');
-        return;
-      }
+      if (!state.exportUnlocked) { els.vaultModal.classList.add('open'); return; }
       els.exportBtn.disabled = true;
       try {
         const res = await fetch(API_URL, {
@@ -1954,7 +2157,6 @@
     });
     els.closeVaultBtn.addEventListener('click', () => els.vaultModal.classList.remove('open'));
 
-    // Invites
     els.openInviteBtn.addEventListener('click', () => {
       els.inviteHostSection.style.display = state.isHost ? 'block' : 'none';
       els.inviteGuestSection.style.display = state.isHost ? 'none' : 'block';
@@ -2010,7 +2212,6 @@
       } catch {}
     });
 
-    // Add & Host
     els.openAddBtn.addEventListener('click', () => {
       els.tokenInput.value = state.inviteToken;
       els.addModal.classList.add('open');
@@ -2165,7 +2366,7 @@
         alert(err.message);
       } finally {
         els.submitMemoryBtn.disabled = false;
-        els.submitMemoryBtn.textContent = 'Post to Scrapbook';
+        els.submitMemoryBtn.textContent = 'Post Memory';
       }
     });
 
