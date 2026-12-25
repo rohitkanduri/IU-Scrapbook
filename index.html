@@ -1,5 +1,780 @@
-<script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwohkbmO5oqrylAFjdk_QP3efShshL1FBR0PcOx2wGMReXPDpC2kYLgveEZtIssnJltTQ/exec';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a2226" />
+  <title>Senior Spring Scrapbook — IU ’27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #7a2226;
+      --crimson-deep: #541619;
+      --cream: #f6efe2;
+      --cream-dark: #e8dac0;
+      --paper: #fcf8f0;
+      --ink: #241916;
+      --ink-soft: #63534c;
+      --tape: rgba(235, 214, 166, 0.72);
+      --border: #d7c7ae;
+      --shadow: 0 14px 34px rgba(36, 25, 22, 0.14);
+      --radius-book: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(122, 34, 38, 0.08), transparent 42%),
+        radial-gradient(circle at 86% 82%, rgba(122, 34, 38, 0.06), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(122, 34, 38, 0.015) 0px, rgba(122, 34, 38, 0.015) 1px, transparent 1px, transparent 28px),
+        #efe6d5;
+      padding: 20px 14px 64px;
+    }
+
+    .iu-icon {
+      width: 1.08em;
+      height: 1.08em;
+      display: inline-block;
+      vertical-align: -0.15em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .iu-icon-sm { width: 0.96em; height: 0.96em; }
+    .iu-icon-lg { width: 1.32em; height: 1.32em; }
+
+    /* ================= HARDCOVER FRONT COVER OVERLAY ================= */
+    .cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(122, 34, 38, 0.22), transparent 55%),
+        rgba(28, 17, 15, 0.72);
+      backdrop-filter: blur(7px);
+      perspective: 1800px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .cover-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .hardcover-book {
+      position: relative;
+      width: min(920px, 96vw);
+      min-height: min(620px, 88vh);
+      border-radius: 8px 22px 22px 8px;
+      background: linear-gradient(155deg, #8b282d 0%, var(--crimson) 48%, var(--crimson-deep) 100%);
+      box-shadow:
+        -10px 0 0 #471114,
+        -14px 0 24px rgba(0, 0, 0, 0.45),
+        0 28px 65px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 2px rgba(245, 228, 196, 0.25);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      overflow: hidden;
+      transform-origin: left center;
+      transition: transform 0.78s cubic-bezier(0.22, 0.85, 0.36, 1), opacity 0.65s ease;
+    }
+    .cover-overlay.slide-open .hardcover-book {
+      transform: rotateY(-102deg) translateX(-40px);
+      opacity: 0.15;
+    }
+
+    .book-spine {
+      background: linear-gradient(90deg, #3e0e11 0%, #6a1d21 38%, #8f2d32 62%, #4a1215 100%);
+      border-right: 1px solid rgba(255, 236, 200, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      color: rgba(247, 232, 202, 0.78);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .cover-face {
+      position: relative;
+      padding: 32px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fbf4e6;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 235, 196, 0.14), transparent 48%),
+        repeating-linear-gradient(45deg, rgba(255, 245, 224, 0.025) 0px, rgba(255, 245, 224, 0.025) 2px, transparent 2px, transparent 8px);
+    }
+
+    .cover-frame {
+      position: relative;
+      flex: 1;
+      border: 1.5px solid rgba(244, 224, 184, 0.55);
+      border-radius: 12px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: inset 0 0 0 5px rgba(122, 34, 38, 0.45), inset 0 0 0 6px rgba(244, 224, 184, 0.25);
+    }
+
+    .cover-crest-row { display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #f3e2bf; }
+    .cover-title-block { text-align: center; }
+    .cover-title { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(38px, 6vw, 64px); font-weight: 700; line-height: 0.98; letter-spacing: 0.01em; color: #fff8ea; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35); }
+    .cover-subtitle { margin: 10px 0 0; font-family: 'Caveat', cursive; font-size: clamp(22px, 3.2vw, 32px); color: #f5dfb5; }
+    .cover-countdown-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: rgba(28, 13, 14, 0.42); border: 1px solid rgba(245, 223, 181, 0.4); font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fff3da; }
+
+    .cover-calendar-card { width: min(440px, 100%); background: rgba(252, 248, 240, 0.96); color: var(--ink); border-radius: 14px; padding: 14px 16px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); border: 1px solid #e3d3b6; }
+    .cover-cal-hint { margin-top: 8px; font-size: 11px; color: var(--ink-soft); text-align: center; font-family: 'IBM Plex Mono', monospace; }
+
+    .cover-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+    .open-book-btn {
+      appearance: none; border: none; border-radius: 999px; padding: 14px 30px;
+      background: linear-gradient(180deg, #fff8e9 0%, #ead6b1 100%); color: var(--crimson-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: 0.03em;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .open-book-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38); }
+    .cover-meta-line { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(247, 232, 202, 0.82); text-align: center; }
+
+    /* ================= MAIN SCRAPBOOK SHELL ================= */
+    .book-shell { max-width: 1140px; margin: 0 auto; background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-book); box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,0.65); overflow: hidden; }
+
+    .book-topbar {
+      background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+      color: #fbf5e8; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 14px;
+      align-items: center; justify-content: space-between; border-bottom: 3px solid #d5be96;
+    }
+    .brand-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9; }
+    .brand-title { margin: 2px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(26px, 3.6vw, 36px); font-weight: 700; line-height: 1.05; }
+    .brand-sub { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .btn {
+      appearance: none; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14);
+      color: #fff; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s ease; text-decoration: none;
+    }
+    .btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+    .btn-primary { background: #fff7e6; color: var(--crimson-deep); border-color: #fff7e6; }
+    .btn-primary:hover { background: #f5e6c8; }
+    .btn-locked { opacity: 0.86; border-style: dashed; }
+
+    /* ================= MAIN SECTION TABS ================= */
+    .main-tabs-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 10px 22px; background: #efe4cf; border-bottom: 1px solid var(--border);
+    }
+    .main-tabs { display: inline-flex; gap: 8px; background: #e2d3b5; padding: 4px; border-radius: 999px; border: 1px solid #cbb793; }
+    .main-tab-btn {
+      appearance: none; border: none; background: transparent; color: var(--ink-soft);
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; transition: 0.15s ease;
+    }
+    .main-tab-btn.active { background: var(--crimson); color: #fff8ea; box-shadow: 0 3px 10px rgba(84, 22, 25, 0.22); }
+    .tab-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
+    .main-tab-btn:not(.active) .tab-badge { background: rgba(36, 25, 22, 0.1); color: var(--ink); }
+
+    /* ================= GRADUATION COUNTDOWN RIBBON ================= */
+    .countdown-ribbon {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 22px; background: linear-gradient(90deg, #f7efe0 0%, #efe2c8 50%, #f7efe0 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .countdown-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .countdown-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--crimson); font-weight: 600; }
+    .countdown-date-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #fff9ee; border: 1px solid var(--border); color: var(--ink-soft); }
+    .countdown-tiles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cd-tile { min-width: 64px; background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; text-align: center; box-shadow: 0 3px 8px rgba(36, 25, 22, 0.06); }
+    .cd-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1; color: var(--crimson-deep); }
+    .cd-unit { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-top: 2px; }
+
+    /* ================= BOOKPLATE & TOOLBAR ================= */
+    .bookplate-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 22px; background: #f8f2e6; border-bottom: 1px solid var(--border);
+    }
+    .bookplate-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--crimson); font-weight: 600; }
+    .bookplate-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 700; color: var(--ink); margin-left: 8px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 22px; background: var(--cream-dark); border-bottom: 1px solid var(--border); }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbar label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    select, input[type="date"], input[type="text"], input[type="password"] {
+      font-family: inherit; font-size: 13px; color: var(--ink); background: var(--paper);
+      border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px;
+    }
+
+    .view-toggle { display: inline-flex; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
+    .view-toggle button { border: none; background: transparent; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .view-toggle button.active { background: var(--crimson); color: #fff; }
+
+    .status-banner { padding: 10px 22px; font-size: 13px; color: var(--ink-soft); background: #f3ead8; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+    /* ================= CALENDAR + DAY JUMP ================= */
+    .calendar-strip { padding: 16px 22px; background: #f7f0e2; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: start; }
+    .mini-calendar { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 16px rgba(36, 25, 22, 0.06); }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .cal-month-label { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--crimson-deep); }
+    .cal-nav-btn { border: 1px solid var(--border); background: var(--cream); color: var(--ink); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    .cal-weekdays span { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-soft); padding-bottom: 4px; }
+    .cal-day { position: relative; border: 1px solid transparent; background: transparent; color: var(--ink); border-radius: 8px; height: 32px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .cal-day.empty { pointer-events: none; }
+    .cal-day:hover { background: #efe3cc; }
+    .cal-day.has-entries { font-weight: 700; color: var(--crimson-deep); background: rgba(122, 34, 38, 0.08); }
+    .cal-day.has-entries::after { content: ''; position: absolute; inset: 3px; border: 1.8px solid var(--crimson); border-radius: 999px; pointer-events: none; }
+    .cal-day.selected { background: var(--crimson); color: #fff; }
+    .cal-day.selected::after { border-color: #fff6e5; }
+    .cal-day.grad-day { box-shadow: inset 0 -2px 0 #b45309; }
+    .cal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 11px; color: var(--ink-soft); }
+    .cal-clear-link { border: none; background: none; color: var(--crimson); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 11px; }
+
+    .day-jump-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .day-jump-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .day-jump { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .day-chip { flex: 0 0 auto; border: 1px solid var(--border); background: var(--paper); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .day-chip.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    /* ================= FLIPBOOK NAV & SPREADS ================= */
+    .flip-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px 0; }
+    .flip-btn { border: 1px solid var(--border); background: var(--paper); color: var(--ink); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .flip-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .flip-counter { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); }
+
+    .scrapbook-pages { padding: 22px 24px 36px; display: flex; flex-direction: column; gap: 34px; }
+    .spread-section { position: relative; background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px 28px; box-shadow: 0 8px 22px rgba(36, 25, 22, 0.06); }
+    .spread-section::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(to bottom, transparent, rgba(36,25,22,0.08) 12%, rgba(36,25,22,0.08) 88%, transparent); pointer-events: none; }
+    .spread-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1.5px dashed var(--border); }
+    .spread-date { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 700; color: var(--crimson-deep); margin: 0; }
+    .spread-meta { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); }
+
+    .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 24px; align-items: start; }
+    .polaroid { position: relative; background: #fffdf9; padding: 12px 12px 16px; border: 1px solid #dfd3be; border-radius: 4px; box-shadow: 0 10px 22px rgba(36, 25, 22, 0.12); transition: transform 0.18s ease; }
+    .polaroid:nth-child(odd) { transform: rotate(-1.1deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.15deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-3px); z-index: 3; }
+    .tape { position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 78px; height: 22px; background: var(--tape); border-left: 1px dashed rgba(120,96,56,0.25); border-right: 1px dashed rgba(120,96,56,0.25); box-shadow: 0 2px 4px rgba(0,0,0,0.08); pointer-events: none; }
+    .photo-wrap { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #e8dfd1; border-radius: 2px; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .film-portra-400 { filter: contrast(0.97) saturate(1.06) sepia(0.09) brightness(1.05); }
+    .film-classic-chrome { filter: contrast(1.08) saturate(0.72) brightness(0.99); }
+    .film-bw { filter: grayscale(1) contrast(1.25) brightness(0.98); }
+    .film-kodak-gold { filter: contrast(1.06) saturate(1.22) sepia(0.16) brightness(1.03); }
+
+    .index-card { position: relative; background: #fff9ec; border: 1px solid #dfd1b6; border-left: 5px solid var(--crimson); border-radius: 6px; padding: 16px 16px 14px; box-shadow: 0 8px 18px rgba(36, 25, 22, 0.08); }
+    .caption { margin: 12px 0 8px; font-family: 'Caveat', cursive; font-size: 23px; line-height: 1.22; color: var(--ink); word-break: break-word; }
+    .stamp-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+    .stamp { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: #f6efe2; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px; }
+    .stamp-author { background: #faecec; border-color: #dfb7b9; color: var(--crimson-deep); font-weight: 600; }
+    .stamp-host { background: #fff3d6; border-color: #e4c47a; color: #734d00; font-weight: 600; }
+    .stamp-pin { background: #eef6ee; border-color: #b7d5b7; color: #245c24; font-weight: 600; }
+    .stamp-private { background: #ece9f8; border-color: #c5bce8; color: #3d2e7a; font-weight: 600; }
+
+    .card-actions, .mod-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2d5be; }
+    .mod-btn { border: 1px solid var(--border); background: #fff; color: var(--ink-soft); border-radius: 7px; padding: 4px 9px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .mod-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+    .mod-btn.danger:hover { background: #fdecec; border-color: #c94a4a; color: #9e1f1f; }
+
+    /* ================= BUCKET LIST PANEL ================= */
+    .bucket-panel { display: none; padding: 24px; }
+    .bucket-panel.active { display: block; }
+    .bucket-header-card {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; box-shadow: 0 8px 20px rgba(36, 25, 22, 0.06); margin-bottom: 18px;
+    }
+    .bucket-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); }
+    .bucket-progress-track { width: 100%; height: 11px; background: #e8dac0; border-radius: 999px; overflow: hidden; margin-top: 8px; border: 1px solid #d4c19f; }
+    .bucket-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--crimson) 0%, #a43439 100%); transition: width 0.35s ease; }
+
+    .bucket-add-form {
+      display: grid; grid-template-columns: 1.4fr 1.2fr 1fr auto; gap: 10px; align-items: center;
+      background: var(--cream-dark); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .bucket-category-group { margin-bottom: 24px; }
+    .bucket-category-title {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 700; color: var(--crimson-deep);
+      padding-bottom: 6px; margin-bottom: 12px; border-bottom: 1.5px dashed var(--border);
+      display: flex; align-items: baseline; justify-content: space-between;
+    }
+    .bucket-list-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .bucket-item {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      box-shadow: 0 5px 14px rgba(36, 25, 22, 0.05); transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .bucket-item:hover { transform: translateY(-1px); border-color: #bfa67e; }
+    .bucket-item.checked { background: #f6f1e6; border-color: #c8beaa; }
+    .bucket-item-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; cursor: pointer; }
+    .bucket-checkbox {
+      width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--crimson);
+      background: #fff; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px; color: #fff; font-weight: 700; font-size: 13px;
+    }
+    .bucket-item.checked .bucket-checkbox { background: var(--crimson); border-color: var(--crimson); }
+    .bucket-label { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .bucket-item.checked .bucket-label { text-decoration: line-through; color: var(--ink-soft); }
+    .bucket-subline { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.35; }
+    .bucket-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; align-items: center; }
+    .bucket-item-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(26, 17, 15, 0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 300; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: min(580px, 100%); max-height: 92vh; overflow-y: auto; background: var(--cream); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); padding: 22px 24px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .modal-title { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: var(--crimson-deep); }
+    .close-btn { border: none; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink-soft); }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; }
+    .field input[type="text"], .field input[type="password"], .field input[type="date"], .field textarea, .field select {
+      width: 100%; font-family: inherit; font-size: 14px; background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; color: var(--ink);
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); margin-bottom: 10px; }
+    .preview-box { background: var(--paper); border: 1px dashed var(--border); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 14px; }
+    .preview-box canvas { max-width: 100%; max-height: 300px; border-radius: 6px; display: none; margin: 0 auto; touch-action: none; cursor: grab; }
+    .crop-controls { display: none; margin-top: 10px; text-align: left; background: #f6efe2; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .crop-ratio-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .crop-pill { border: 1px solid var(--border); background: #fff; color: var(--ink-soft); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .crop-pill.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .crop-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 11px; color: var(--ink-soft); }
+    .crop-sliders input[type="range"] { width: 100%; accent-color: var(--crimson); }
+    .invite-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+    .invite-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .invite-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 12px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .btn-secondary { border: 1px solid var(--border); background: var(--paper); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .btn-submit { border: none; background: var(--crimson); color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+
+    /* ================= PRINT / EXPORT STYLES ================= */
+    .print-only-header { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .cover-overlay, .book-topbar, .main-tabs-bar, .countdown-ribbon, .bookplate-strip, .toolbar, .status-banner, .calendar-strip, .flip-nav, .bucket-panel, .modal-backdrop, .card-actions, .mod-bar { display: none !important; }
+      .book-shell { box-shadow: none; border: none; border-radius: 0; max-width: none; background: #fff; }
+      .print-only-header { display: block; text-align: center; padding: 0 0 14px; margin-bottom: 18px; border-bottom: 2px solid var(--crimson); }
+      .print-only-header h1 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; color: var(--crimson-deep); }
+      .spread-section { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #d8ccb8; margin-bottom: 18px; }
+      .polaroid { break-inside: avoid; transform: none !important; box-shadow: none; }
+    }
+
+    @media (max-width: 860px) {
+      .calendar-strip { grid-template-columns: 1fr; }
+      .spread-section::before { display: none; }
+      .hardcover-book { grid-template-columns: 28px 1fr; }
+      .cover-face { padding: 18px; }
+      .bucket-add-form { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .field-row, .crop-sliders { grid-template-columns: 1fr; }
+      .entries-grid { grid-template-columns: 1fr; }
+      .cd-tile { min-width: 54px; padding: 5px 7px; }
+      .cd-num { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Inline IU-inspired vector icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-book" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      <path d="M12 2v7l2.5-1.8L17 9V2" />
+    </symbol>
+    <symbol id="ico-trident" viewBox="0 0 24 24">
+      <path d="M12 3v18" />
+      <path d="M6 6v4a6 6 0 0 0 12 0V6" />
+      <path d="M6 6l-1.5 2M6 6l1.5 2M12 3l-1.5 2M12 3l1.5 2M18 6l-1.5 2M18 6l1.5 2" />
+      <path d="M9 21h6" />
+    </symbol>
+    <symbol id="ico-check-list" viewBox="0 0 24 24">
+      <path d="M9 6h11M9 12h11M9 18h11" />
+      <path d="M4 6l1.2 1.2L7.2 5M4 12l1.2 1.2L7.2 11M4 18l1.2 1.2L7.2 17" />
+    </symbol>
+    <symbol id="ico-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="ico-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </symbol>
+    <symbol id="ico-lock" viewBox="0 0 24 24">
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </symbol>
+    <symbol id="ico-crown" viewBox="0 0 24 24">
+      <path d="M3 18l2-11 5 4.5L12 5l2 6.5L19 7l2 11H3z" />
+      <path d="M4 21h16" />
+    </symbol>
+    <symbol id="ico-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20a8 8 0 0 1 16 0" />
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24">
+      <path d="M12 17v5" />
+      <path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z" />
+    </symbol>
+    <symbol id="ico-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="ico-eye-off" viewBox="0 0 24 24">
+      <path d="M3 3l18 18" />
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+      <path d="M9.9 5.1A10.9 10.9 0 0 1 12 5c6 0 10 7 10 7a18.2 18.2 0 0 1-3.1 4.2" />
+      <path d="M6.6 6.6A18.3 18.3 0 0 0 2 12s4 7 10 7a10.7 10.7 0 0 0 5.3-1.4" />
+    </symbol>
+    <symbol id="ico-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+    </symbol>
+    <symbol id="ico-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5" />
+      <path d="M4 20h16" />
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <path d="M5 13l4 4L19 7" />
+    </symbol>
+  </svg>
+
+  <!-- ================= HARDCOVER FRONT COVER ================= -->
+  <div class="cover-overlay" id="coverOverlay" role="dialog" aria-modal="true" aria-label="Scrapbook Front Cover">
+    <div class="hardcover-book">
+      <div class="book-spine">
+        <span>INDIANA UNIVERSITY • BLOOMINGTON</span>
+        <span>CLASS OF 2027</span>
+      </div>
+      <div class="cover-face">
+        <div class="cover-frame">
+          <div class="cover-crest-row">
+            <svg class="iu-icon iu-icon-lg" aria-hidden="true"><use href="#ico-trident" /></svg>
+            <span>Bloomington, Indiana</span>
+            <svg class="iu-icon iu-icon-lg" aria-hidden="true"><use href="#ico-trident" /></svg>
+          </div>
+          <div class="cover-title-block">
+            <h1 class="cover-title">Senior Spring<br />Scrapbook</h1>
+            <p class="cover-subtitle">IU ’27 • Film, Notes &amp; Side Quests</p>
+            <div class="cover-countdown-pill"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-book" /></svg><span id="coverCountdownText">Counting down to Graduation…</span></div>
+          </div>
+          <div class="cover-calendar-card">
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" id="coverCalPrevBtn" aria-label="Previous month">&lsaquo;</button>
+              <span class="cal-month-label" id="coverCalMonthLabel">Month Year</span>
+              <button type="button" class="cal-nav-btn" id="coverCalNextBtn" aria-label="Next month">&rsaquo;</button>
+            </div>
+            <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="cal-days" id="coverCalDaysGrid"></div>
+            <div class="cover-cal-hint">Tap any circled date to open that day’s page</div>
+          </div>
+          <div class="cover-actions">
+            <button type="button" class="open-book-btn" id="openBookFromCoverBtn">Open Scrapbook</button>
+          </div>
+        </div>
+        <div class="cover-meta-line" id="coverStatsLabel">Loading memories…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN SCRAPBOOK ================= -->
+  <div class="book-shell">
+    <div class="print-only-header">
+      <h1 id="printTitle">Scrapbook — IU ’27</h1>
+      <div id="printMeta">Class of 2027</div>
+    </div>
+
+    <header class="book-topbar">
+      <div>
+        <div class="brand-kicker">Indiana University Bloomington • Class of 2027</div>
+        <h1 class="brand-title">Senior Spring Scrapbook</h1>
+        <p class="brand-sub">Shared film polaroids, bucket list side quests &amp; private boards.</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="reopenCoverBtn"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-book" /></svg>Cover</button>
+        <button type="button" class="btn" id="accountBtn"><svg class="iu-icon iu-icon-sm" id="accountBtnIcon" aria-hidden="true"><use href="#ico-user" /></svg><span id="accountBtnText">Sign In</span></button>
+        <button type="button" class="btn" id="openInviteBtn"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-link" /></svg>Invite Friend</button>
+        <button type="button" class="btn btn-locked" id="exportBtn"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-lock" /></svg><span id="exportBtnText">Export</span></button>
+        <button type="button" class="btn btn-primary" id="openAddBtn"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-plus" /></svg>Add Memory</button>
+      </div>
+    </header>
+
+    <div class="main-tabs-bar">
+      <div class="main-tabs" role="tablist" aria-label="Scrapbook sections">
+        <button type="button" class="main-tab-btn active" id="tabScrapbookBtn" role="tab" aria-selected="true"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-book" /></svg>Scrapbook Pages</button>
+        <button type="button" class="main-tab-btn" id="tabBucketBtn" role="tab" aria-selected="false"><svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-check-list" /></svg>IU Bucket List <span class="tab-badge" id="bucketTabBadge">0/24</span></button>
+      </div>
+      <span class="spread-meta" id="bookStats">Loading…</span>
+    </div>
+
+    <section class="countdown-ribbon" aria-label="Graduation Countdown">
+      <div class="countdown-label">
+        <span class="countdown-kicker">Graduation Countdown</span>
+        <span class="countdown-date-badge" id="gradDateBadge">May 8, 2027</span>
+      </div>
+      <div class="countdown-tiles">
+        <div class="cd-tile"><div class="cd-num" id="cdDays">--</div><div class="cd-unit">Days</div></div>
+        <div class="cd-tile"><div class="cd-num" id="cdHours">--</div><div class="cd-unit">Hours</div></div>
+        <div class="cd-tile"><div class="cd-num" id="cdMins">--</div><div class="cd-unit">Mins</div></div>
+        <div class="cd-tile"><div class="cd-num" id="cdSecs">--</div><div class="cd-unit">Secs</div></div>
+      </div>
+    </section>
+
+    <div class="bookplate-strip">
+      <div>
+        <span class="bookplate-tag" id="bookplateTagText">Shared Scrapbook • IU ’27</span>
+        <span class="bookplate-title" id="bookplateTitle">Senior Spring Scrapbook</span>
+      </div>
+      <div class="spread-meta">Reading as: <strong id="whoLabel">Public Reader</strong> • <button type="button" class="cal-clear-link" id="changeWhoBtn">Sign in</button></div>
+    </div>
+
+    <!-- SCRAPBOOK PANEL -->
+    <div id="scrapbookPanel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <div class="view-toggle">
+            <button type="button" id="viewFlipBtn" class="active">Page Flip</button>
+            <button type="button" id="viewAllBtn">All Spreads</button>
+          </div>
+          <select id="boardFilter" aria-label="Board filter" style="display:none;">
+            <option value="all">Shared + My Private</option>
+            <option value="public">Shared Only</option>
+            <option value="private">My Private Board</option>
+          </select>
+          <label for="authorFilter">Friend</label>
+          <select id="authorFilter"><option value="">Everyone</option></select>
+          <span class="stamp stamp-meta" id="activeDateBadge">All Dates</span>
+        </div>
+      </div>
+
+      <div class="status-banner" id="statusBanner">Syncing memories…</div>
+
+      <section class="calendar-strip">
+        <div class="mini-calendar">
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Previous month">&lsaquo;</button>
+            <span class="cal-month-label" id="calMonthLabel">Month Year</span>
+            <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Next month">&rsaquo;</button>
+          </div>
+          <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="cal-days" id="calDaysGrid"></div>
+          <div class="cal-footer">
+            <span>Red ring = saved memory</span>
+            <button type="button" class="cal-clear-link" id="calClearFilterBtn" style="display:none;">Clear date</button>
+          </div>
+        </div>
+        <div class="day-jump-wrap">
+          <div class="day-jump-title">Jump to a day spread</div>
+          <div class="day-jump" id="dayJump"></div>
+        </div>
+      </section>
+
+      <div class="flip-nav" id="flipNav">
+        <button type="button" class="flip-btn" id="prevDayBtn">&larr; Older Day</button>
+        <span class="flip-counter" id="flipCounter">Page 1 of 1</span>
+        <button type="button" class="flip-btn" id="nextDayBtn">Newer Day &rarr;</button>
+      </div>
+
+      <main class="scrapbook-pages" id="scrapbookContainer"></main>
+    </div>
+
+    <!-- BUCKET LIST PANEL -->
+    <section class="bucket-panel" id="bucketPanel" aria-label="IU Bucket List">
+      <div class="bucket-header-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="bookplate-tag">Bloomington &amp; Indiana Side Quests</div>
+            <h2 class="spread-date" style="margin-top:2px;">IU ’27 Senior Bucket List</h2>
+          </div>
+          <span class="stamp stamp-author" id="bucketPercentBadge">0% Complete</span>
+        </div>
+        <div class="bucket-progress-row">
+          <span id="bucketSummaryText">0 of 24 side quests checked off</span>
+          <span>Shared across everyone</span>
+        </div>
+        <div class="bucket-progress-track"><div class="bucket-progress-fill" id="bucketProgressFill"></div></div>
+        <div class="day-jump" id="bucketCategoryBar" style="margin-top:14px;"></div>
+      </div>
+
+      <form class="bucket-add-form" id="bucketAddForm">
+        <input type="text" id="newBucketLabel" placeholder="Add a new IU bucket list item…" required />
+        <input type="text" id="newBucketSubline" placeholder="Optional tip or spot (e.g. Kirkwood)" />
+        <select id="newBucketCategory">
+          <option value="Classic & Dumb IU Traditions">Classic &amp; Dumb IU Traditions</option>
+          <option value="Bloomington Bars & Late Night">Bloomington Bars &amp; Late Night</option>
+          <option value="Bloomington Food Institutions">Bloomington Food Institutions</option>
+          <option value="Outdoors & Campus Side Quests">Outdoors &amp; Campus Side Quests</option>
+          <option value="Indianapolis Road Trips">Indianapolis Road Trips</option>
+        </select>
+        <button type="submit" class="btn-submit" id="addBucketBtn">+ Add Quest</button>
+      </form>
+
+      <div id="bucketListContainer"></div>
+    </section>
+  </div>
+
+  <!-- ================= VAULT LOCK MODAL ================= -->
+  <div class="modal-backdrop" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="vaultModalTitle">Export Opens at Graduation</h2>
+        <button type="button" class="close-btn" id="closeVaultBtn" aria-label="Close">&times;</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:14px; line-height:1.55;">
+        To keep the Senior Spring Scrapbook a surprise until the finish line, full PDF/print export automatically unlocks on <strong id="vaultCountdownText">May 8, 2027</strong>.
+      </p>
+      <p style="margin:0; font-size:13px; color:var(--ink-soft);">
+        You can still flip pages, check off bucket list items, post memories, and download individual film photos anytime.
+      </p>
+      <div class="modal-footer"><button type="button" class="btn-submit" id="closeVaultBtn2" onclick="document.getElementById('vaultModal').classList.remove('open')">Got It</button></div>
+    </div>
+  </div>
+
+  <!-- ================= CONFIRM DELETE MODAL ================= -->
+  <div class="modal-backdrop" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmDeleteTitle">Delete This Memory?</h2>
+        <button type="button" class="close-btn" id="cancelDeleteBtn" aria-label="Cancel">&times;</button>
+      </div>
+      <p style="margin:0 0 8px; font-size:14px; line-height:1.5;">
+        <strong id="confirmDeletePreview">This hides it from everyone’s pages.</strong>
+      </p>
+      <p style="margin:0; font-size:12.5px; color:var(--ink-soft);">
+        This hides the entry from the scrapbook feed.
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('confirmDeleteModal').classList.remove('open'); state.pendingDeleteId='';">Keep It</button>
+        <button type="button" class="btn-submit" style="background:#9e1f1f;" id="confirmDeleteBtn">Delete Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INVITE MODAL ================= -->
+  <div class="modal-backdrop" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="inviteModalTitle">Invite a Friend</h2>
+        <button type="button" class="close-btn" id="closeInviteBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="inviteHostSection" style="display:none;">
+        <div class="field">
+          <label for="inviteNameInput">Friend’s Name</label>
+          <input type="text" id="inviteNameInput" placeholder="e.g., Maya" />
+        </div>
+        <button type="button" class="btn-submit" id="generateInviteBtn">Create Invite + Temp PIN</button>
+        <div class="invite-box" id="latestInviteBox" style="display:none;">
+          <div id="inviteTextPreview"></div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="copyInviteBtn">Copy Invite Text</button>
+            <button type="button" class="btn-secondary" id="shareInviteBtn" style="display:none;">Share…</button>
+          </div>
+        </div>
+        <div class="invite-list" id="inviteListContainer"></div>
+      </div>
+      <div id="inviteGuestSection">
+        <p style="margin:0; font-size:14px; line-height:1.55;">Ask the scrapbook host to generate your personal invite link and temporary PIN so you can sign in, check off IU bucket list items, and post memories.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CLAIM INVITE / SET PIN MODAL ================= -->
+  <div class="modal-backdrop" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="claimModalTitle">Welcome to IU ’27</h2>
+        <button type="button" class="close-btn" id="closeClaimBtn" aria-label="Close">&times;</button>
+      </div>
+      <p id="claimTempPinNote" style="margin:0 0 12px; font-size:13.5px; color:var(--ink-soft); line-height:1.5;"></p>
+      <div class="field"><label for="claimNameDisplay">Your Name</label><input type="text" id="claimNameDisplay" readonly /></div>
+      <div class="field-row">
+        <div class="field"><label for="claimPinInput">Choose a Personal PIN (4+ chars)</label><input type="password" id="claimPinInput" placeholder="e.g., 1924" /></div>
+        <div class="field"><label for="claimPinConfirmInput">Confirm PIN</label><input type="password" id="claimPinConfirmInput" placeholder="Re-enter PIN" /></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="useTempPinBtn" style="display:none;">Sign In With Temp PIN</button>
+        <button type="button" class="btn-submit" id="submitClaimBtn">Save PIN &amp; Enter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MEMBER / HOST SIGN-IN MODAL ================= -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="loginModalTitle">Member Sign In</h2>
+        <button type="button" class="close-btn" id="closeLoginBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="field"><label for="loginNameInput">Your Name</label><input type="text" id="loginNameInput" placeholder="Enter your invited name" autocomplete="username" /></div>
+      <div class="field"><label for="loginPinInput">PIN</label><input type="password" id="loginPinInput" placeholder="Enter your personal PIN" autocomplete="current-password" /></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="signOutBtn" style="display:none; margin-right:auto;">Sign Out</button>
+        <button type="button" class="btn-secondary" id="closeLoginBtn2" onclick="document.getElementById('loginModal').classList.remove('open')">Cancel</button>
+        <button type="button" class="btn-submit" id="submitLoginBtn">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD MEMORY MODAL ================= -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="addModalTitle">Add a Memory</h2>
+        <button type="button" class="close-btn" id="closeAddBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="memoryForm">
+        <div class="field" id="hostAuthorField" style="display:none;"><label for="authorInput">Posting As (Host Override)</label><input type="text" id="authorInput" value="Raghav" /></div>
+        <div class="field-row">
+          <div class="field"><label for="dateInput">Date</label><input type="date" id="dateInput" required /></div>
+          <div class="field"><label for="locationInput">Spot / Location</label><input type="text" id="locationInput" placeholder="e.g., Kirkwood, Nick’s, Sample Gates" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="questInput">Side Quest / Tag</label><input type="text" id="questInput" placeholder="e.g., Little 500, Sunrise walk" /></div>
+          <div class="field"><label for="filmPreset">Film Simulation</label><select id="filmPreset"><option value="portra-400">Kodak Portra 400</option><option value="classic-chrome">Classic Chrome</option><option value="kodak-gold">Kodak Gold 200</option><option value="bw">Acros B&amp;W</option></select></div>
+        </div>
+        <div class="field"><label for="captionInput">Caption or Index Card Note</label><textarea id="captionInput" rows="3" placeholder="Write a quick note, quote, or memory…"></textarea></div>
+        <div class="field"><label for="photoInput">Photo (optional — text-only notes save as index cards)</label><input type="file" id="photoInput" accept="image/*" /></div>
+        <label class="checkbox-row"><input type="checkbox" id="burnDateCheck" checked /> Stamp film date in corner (’27 05 08)</label>
+        <label class="checkbox-row"><input type="checkbox" id="privateEntryCheck" /> Keep this entry private (only visible to <strong id="privateOwnerName">me</strong>)</label>
+        <div class="preview-box">
+          <canvas id="filmCanvas"></canvas>
+          <div class="crop-controls" id="cropControls">
+            <div class="crop-ratio-group" id="cropRatioGroup">
+              <button type="button" class="crop-pill active" data-ratio="portrait">3:4 Portrait</button>
+              <button type="button" class="crop-pill" data-ratio="landscape">4:3 Landscape</button>
+              <button type="button" class="crop-pill" data-ratio="square">1:1 Square</button>
+              <button type="button" class="crop-pill" data-ratio="original">Original</button>
+            </div>
+            <div class="crop-sliders" id="cropSlidersRow">
+              <label>Horizontal Pan <input type="range" id="cropXSlider" min="0" max="100" value="50" /></label>
+              <label>Vertical Pan <input type="range" id="cropYSlider" min="0" max="100" value="50" /></label>
+            </div>
+          </div>
+          <div id="previewHint" class="spread-meta">No photo selected</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="closeAddBtn2" onclick="document.getElementById('addModal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn-submit" id="submitMemoryBtn">Post Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwohkbmO5oqrylAFjdk_QP3efShshL1FBR0PcOx2wGMReXPDpC2kYLgveEZtIssnJltTQ/exec';
 
     const STORAGE_KEYS = {
       role: 'iu27_auth_role',
@@ -1122,7 +1897,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwohkbmO5oqrylAFjdk_QP3
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Could not set up PIN');
         state.role = 'member'; state.userName = data.member.name; state.userPin = data.member.pin;
-        localStorage.setItem(STORAGE_KEYS.role, 'member'); localStorage.setItem(STORAGE_KEYS.memberName, state.userName); localStorage.setItem(STORAGE_KEYS.memberPin, data.member.pin);
+        localStorage.setItem(STORAGE_KEYS.role, 'member'); localStorage.setItem(STORAGE_KEYS.memberName, data.member.name); localStorage.setItem(STORAGE_KEYS.memberPin, data.member.pin);
         state.pendingInviteToken = ''; state.pendingInviteName = ''; state.pendingInviteTempPin = '';
         els.claimModal.classList.remove('open');
         await loadFeed();
@@ -1230,4 +2005,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwohkbmO5oqrylAFjdk_QP3
     renderCalendars();
     renderBucketList();
     loadFeed();
-</script>
+  </script>
+</body>
+</html>
