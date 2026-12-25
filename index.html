@@ -6,7 +6,7 @@
   <title>Senior Spring Scrapbook — IU ’27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Cutive+Mono&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --crimson: #990000;
@@ -26,6 +26,7 @@
       --shadow-soft: 0 12px 30px rgba(36, 24, 16, 0.09);
       --shadow-card: 0 10px 24px rgba(36, 24, 16, 0.11);
       --font-display: 'Lora', Georgia, serif;
+      --font-editorial-serif: 'Cormorant Garamond', Georgia, serif;
       --font-typewriter: 'Cutive Mono', 'Courier New', monospace;
       --font-mono: 'IBM Plex Mono', monospace;
       --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -71,7 +72,7 @@
       width: 100%;
       background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-dark) 100%);
       color: var(--paper);
-      padding: 13px clamp(16px, 3vw, 32px);
+      padding: 12px clamp(16px, 3vw, 32px);
       border-bottom: 2px solid var(--cream-line);
       position: sticky;
       top: 0;
@@ -89,30 +90,64 @@
       justify-content: space-between;
     }
 
+    /* Editorial Masthead Title Lockup */
     .brand {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      line-height: 1;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-editorial-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      color: #f6e7c8;
+      margin-left: 2px;
+      margin-bottom: -2px;
+    }
+
+    .brand-main-row {
+      display: flex;
       align-items: baseline;
-      flex-wrap: wrap;
       gap: 10px;
     }
 
     .brand h1 {
       margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-family: var(--font-editorial-serif);
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff8e7;
+      transform: scaleY(1.08);
+      transform-origin: left bottom;
+    }
+
+    .brand-sub {
+      font-family: var(--font-editorial-serif);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(246, 231, 200, 0.86);
+      margin-top: 4px;
     }
 
     .brand-tag {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #f4e6cb;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(244, 230, 203, 0.35);
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid rgba(244, 230, 203, 0.4);
+      align-self: center;
     }
 
     .header-actions {
@@ -128,11 +163,11 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      border: 1px solid rgba(255, 253, 248, 0.32);
+      border: 1px solid rgba(255, 253, 248, 0.38);
       background: rgba(255, 253, 248, 0.12);
       color: var(--paper);
       padding: 8px 14px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
@@ -169,7 +204,7 @@
       color: var(--ink);
       border: 1px solid var(--border);
       padding: 7px 13px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
@@ -203,7 +238,7 @@
       flex: 1;
       background: #e6dac4;
       border: 1px solid #d4c3a4;
-      border-radius: 22px;
+      border-radius: 10px;
       padding: clamp(8px, 1.2vw, 14px);
       box-shadow: var(--shadow-soft);
       display: flex;
@@ -215,7 +250,7 @@
       flex: 1;
       display: grid;
       grid-template-columns: minmax(290px, 350px) 1fr;
-      border-radius: 15px;
+      border-radius: 6px;
       overflow: hidden;
       position: relative;
       background: var(--paper);
@@ -253,7 +288,7 @@
     .bookplate {
       background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 6px;
       padding: 15px 16px;
     }
 
@@ -303,7 +338,7 @@
       background: var(--paper);
       border: 1px solid var(--border);
       border-left: 4px solid var(--crimson);
-      border-radius: 14px;
+      border-radius: 6px;
       padding: 14px 16px;
     }
 
@@ -336,7 +371,7 @@
     .cd-unit {
       background: var(--paper-left);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 8px 4px;
       text-align: center;
     }
@@ -361,7 +396,7 @@
     .calendar-card {
       background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 6px;
       padding: 14px;
     }
 
@@ -384,7 +419,7 @@
       border: 1px solid var(--border);
       background: var(--paper-left);
       color: var(--crimson);
-      border-radius: 8px;
+      border-radius: 4px;
       width: 28px;
       height: 28px;
       cursor: pointer;
@@ -517,7 +552,7 @@
 
     .page-controls select {
       padding: 7px 12px;
-      border-radius: 999px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--paper);
       font-size: 0.8rem;
@@ -546,7 +581,7 @@
       background: var(--paper-left);
       color: var(--muted);
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-family: var(--font-mono);
       font-size: 0.73rem;
       cursor: pointer;
@@ -566,7 +601,7 @@
       margin-bottom: 18px;
       background: var(--paper-left);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 8px 12px;
     }
 
@@ -579,8 +614,10 @@
 
     .print-header h1 {
       margin: 0 0 4px;
-      font-family: var(--font-display);
-      font-size: 2rem;
+      font-family: var(--font-editorial-serif);
+      font-size: 2.2rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--crimson-dark);
     }
 
@@ -629,7 +666,7 @@
       padding: 13px 13px 16px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
-      border-radius: 8px;
+      border-radius: 4px;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -659,7 +696,7 @@
       width: 100%;
       overflow: hidden;
       background: #231c18;
-      border-radius: 5px;
+      border-radius: 2px;
     }
 
     .photo-wrap img {
@@ -696,7 +733,7 @@
       );
       border: 1px solid #e4d5b6;
       border-top: 6px solid var(--crimson);
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 18px 16px 16px;
       box-shadow: var(--shadow-card);
       min-height: 185px;
@@ -739,7 +776,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 3px 7px;
-      border-radius: 5px;
+      border-radius: 2px;
       border: 1px solid currentColor;
     }
 
@@ -765,7 +802,7 @@
       font-size: 0.72rem;
       font-weight: 500;
       padding: 5px 9px;
-      border-radius: 7px;
+      border-radius: 3px;
       border: 1px solid var(--border);
       background: var(--paper);
       cursor: pointer;
@@ -789,7 +826,7 @@
       margin-top: 10px;
       background: var(--paper-left);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 10px 12px;
       display: none;
     }
@@ -805,7 +842,7 @@
       border: 1px solid var(--border);
       background: var(--paper);
       color: var(--ink);
-      border-radius: 999px;
+      border-radius: 3px;
       padding: 5px 10px;
       font-size: 0.75rem;
       font-weight: 500;
@@ -856,7 +893,7 @@
       width: 100%;
       max-width: 560px;
       background: var(--paper);
-      border-radius: 16px;
+      border-radius: 6px;
       padding: 22px;
       border: 1px solid var(--border);
       box-shadow: 0 22px 50px rgba(24, 14, 10, 0.28);
@@ -889,7 +926,7 @@
     .field textarea {
       width: 100%;
       padding: 9px 11px;
-      border-radius: 9px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.92rem;
@@ -904,7 +941,7 @@
     .link-box {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 10px 12px;
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -925,7 +962,7 @@
     .invite-row {
       background: var(--paper-left);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 9px 12px;
       display: flex;
       flex-wrap: wrap;
@@ -944,7 +981,7 @@
     .vault-box {
       background: var(--paper-left);
       border: 1.5px dashed var(--crimson);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 18px;
       text-align: center;
       margin: 10px 0 14px;
@@ -960,7 +997,7 @@
     .preview-box {
       margin-top: 8px;
       border: 1px dashed var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 8px;
       text-align: center;
       background: #fff;
@@ -969,7 +1006,7 @@
     .preview-box canvas {
       max-width: 100%;
       max-height: 280px;
-      border-radius: 6px;
+      border-radius: 2px;
       display: none;
       margin: 0 auto;
       cursor: grab;
@@ -1125,8 +1162,12 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>Senior Spring Scrapbook</h1>
-        <span class="brand-tag">IU ’27</span>
+        <span class="brand-kicker">the senior spring</span>
+        <div class="brand-main-row">
+          <h1>Scrapbook</h1>
+          <span class="brand-tag">IU ’27</span>
+        </div>
+        <span class="brand-sub">Bloomington • Archive</span>
       </div>
       <div class="header-actions">
         <button class="btn btn-locked" id="exportBtn" type="button">
@@ -1217,7 +1258,7 @@
         <!-- Right Scrapbook Spread -->
         <section class="page-right">
           <div class="print-header" id="printHeader">
-            <h1 id="printTitle">Senior Spring Scrapbook — IU ’27</h1>
+            <h1 id="printTitle">Scrapbook — IU ’27</h1>
             <p id="printMeta">Class of 2027</p>
           </div>
 
@@ -1575,7 +1616,7 @@
       } else {
         els.bookplateTagText.textContent = 'Shared Scrapbook • IU ’27';
         els.bookplateTitle.textContent = 'Senior Spring Scrapbook';
-        els.printTitle.textContent = 'Senior Spring Scrapbook — IU ’27';
+        els.printTitle.textContent = 'Scrapbook — IU ’27';
       }
     }
 
