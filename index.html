@@ -339,7 +339,7 @@
     .cal-weekdays, .cal-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 5px;
       text-align: center;
     }
 
@@ -352,46 +352,46 @@
 
     .cal-day {
       aspect-ratio: 1 / 1;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       background: transparent;
-      border-radius: 8px;
+      border-radius: 50%;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--ink);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 0;
+      transition: background 0.14s ease, transform 0.1s ease;
     }
 
-    .cal-day:hover:not(.empty) { background: #f1e6d2; }
+    .cal-day:hover:not(.empty) {
+      background: #f1e6d2;
+      transform: scale(1.06);
+    }
+
     .cal-day.empty { cursor: default; }
 
+    /* Red circle around any date with at least one visible post */
     .cal-day.has-entries {
-      background: #f7ebd4;
-      border-color: #d9bf8f;
+      border: 2px solid var(--crimson);
+      background: rgba(153, 0, 0, 0.08);
+      color: var(--crimson-dark);
       font-weight: 700;
-    }
-
-    .cal-day.has-entries::after {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--crimson);
-      margin-top: 2px;
+      box-shadow: 0 0 0 1px rgba(153, 0, 0, 0.12);
     }
 
     .cal-day.selected {
       background: var(--crimson) !important;
       color: #fff8ee !important;
-      border-color: var(--crimson);
+      border-color: var(--crimson) !important;
+      font-weight: 700;
     }
 
-    .cal-day.selected::after { background: #fff8ee; }
-    .cal-day.grad-day { box-shadow: inset 0 0 0 1.5px var(--gold); }
+    .cal-day.grad-day:not(.has-entries):not(.selected) {
+      border: 1.5px dashed var(--gold);
+    }
 
     .cal-legend {
       display: flex;
@@ -403,6 +403,17 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       color: var(--muted);
+    }
+
+    .legend-circle {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      background: rgba(153, 0, 0, 0.08);
+      vertical-align: middle;
+      margin-right: 4px;
     }
 
     .cal-clear-btn {
@@ -532,7 +543,7 @@
 
     .entries-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 22px;
       align-items: start;
     }
@@ -562,12 +573,12 @@
       border-left: 1px dashed rgba(120, 95, 55, 0.25);
       border-right: 1px dashed rgba(120, 95, 55, 0.25);
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      z-index: 2;
     }
 
     .photo-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: #1d1916;
       border-radius: 2px;
@@ -575,8 +586,9 @@
 
     .photo-wrap img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
       display: block;
     }
 
@@ -657,6 +669,60 @@
     }
 
     .mod-btn.danger { color: var(--crimson-dark); border-color: rgba(153, 0, 0, 0.35); }
+
+    /* Crop Controls in Upload Modal */
+    .crop-controls {
+      margin-top: 10px;
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: none;
+    }
+
+    .crop-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .crop-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .crop-pill.active {
+      background: var(--crimson);
+      color: #fff8ee;
+      border-color: var(--crimson);
+    }
+
+    .crop-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .crop-slider-wrap label {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .crop-slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson);
+    }
 
     /* Modals */
     .backdrop {
@@ -780,10 +846,16 @@
 
     .preview-box canvas {
       max-width: 100%;
-      max-height: 240px;
+      max-height: 280px;
       border-radius: 6px;
       display: none;
       margin: 0 auto;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .preview-box canvas:active {
+      cursor: grabbing;
     }
 
     .modal-footer {
@@ -942,7 +1014,7 @@
             </div>
             <div class="cal-days" id="calDaysGrid"></div>
             <div class="cal-legend">
-              <span>• Dot = saved memory</span>
+              <span><span class="legend-circle"></span>Circle = saved memory</span>
               <button type="button" class="cal-clear-btn" id="calClearFilterBtn" style="display:none;">Show all dates</button>
             </div>
           </div>
@@ -1082,6 +1154,27 @@
         <div class="field">
           <label for="photoInput">Photo (optional — leave blank for a lined index card)</label>
           <input id="photoInput" type="file" accept="image/*" />
+
+          <div class="crop-controls" id="cropControls">
+            <label style="margin-bottom:6px;">Orientation &amp; Aspect Ratio</label>
+            <div class="crop-pills" id="cropRatioGroup">
+              <button type="button" class="crop-pill active" data-ratio="portrait">Portrait (3:4)</button>
+              <button type="button" class="crop-pill" data-ratio="landscape">Landscape (4:3)</button>
+              <button type="button" class="crop-pill" data-ratio="square">Square (1:1)</button>
+              <button type="button" class="crop-pill" data-ratio="original">Full (Original)</button>
+            </div>
+            <div class="crop-sliders" id="cropSlidersRow">
+              <div class="crop-slider-wrap">
+                <label for="cropXSlider">Horizontal Frame</label>
+                <input type="range" id="cropXSlider" min="0" max="100" value="50" />
+              </div>
+              <div class="crop-slider-wrap">
+                <label for="cropYSlider">Vertical Frame</label>
+                <input type="range" id="cropYSlider" min="0" max="100" value="50" />
+              </div>
+            </div>
+          </div>
+
           <div class="preview-box">
             <canvas id="filmCanvas"></canvas>
             <div id="previewHint" class="spread-meta">No photo selected</div>
@@ -1153,6 +1246,9 @@
       calYear: now.getFullYear(),
       calMonth: now.getMonth(),
       rawImage: null,
+      cropMode: 'portrait',
+      cropOffsetX: 0.5,
+      cropOffsetY: 0.5,
       latestInviteUrl: ''
     };
 
@@ -1218,6 +1314,11 @@
       questInput: document.getElementById('questInput'),
       captionInput: document.getElementById('captionInput'),
       photoInput: document.getElementById('photoInput'),
+      cropControls: document.getElementById('cropControls'),
+      cropRatioGroup: document.getElementById('cropRatioGroup'),
+      cropSlidersRow: document.getElementById('cropSlidersRow'),
+      cropXSlider: document.getElementById('cropXSlider'),
+      cropYSlider: document.getElementById('cropYSlider'),
       filmPreset: document.getElementById('filmPreset'),
       burnDateCheck: document.getElementById('burnDateCheck'),
       filmCanvas: document.getElementById('filmCanvas'),
@@ -1225,9 +1326,26 @@
       submitMemoryBtn: document.getElementById('submitMemoryBtn')
     };
 
-    function formatDisplayDate(isoDate) {
-      const parts = String(isoDate || '2027-05-08').split('-');
-      if (parts.length !== 3) return isoDate;
+    function normalizeIsoDate(raw) {
+      const str = String(raw || '').trim();
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const isoPrefix = str.match(/^(\d{4}-\d{2}-\d{2})T/);
+      if (isoPrefix) return isoPrefix[1];
+      const parsed = new Date(str);
+      if (!Number.isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return str;
+    }
+
+    function formatDisplayDate(rawDate) {
+      const iso = normalizeIsoDate(rawDate || '2027-05-08');
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
       const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
@@ -1240,9 +1358,15 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Only expose private memories when Raghav is unlocked in Host Mode
+    function getVisibleMemories() {
+      if (state.isHost) return state.memories;
+      return state.memories.filter(m => String(m.visibility || 'public').toLowerCase() !== 'private');
+    }
+
     function startGraduationCountdown() {
       function tick() {
-        const parts = String(state.gradDate || '2027-05-08').split('-').map(Number);
+        const parts = normalizeIsoDate(state.gradDate || '2027-05-08').split('-').map(Number);
         const target = new Date(parts[0], (parts[1] || 5) - 1, parts[2] || 8, 10, 0, 0);
         const diff = target.getTime() - Date.now();
         if (diff <= 0) {
@@ -1312,7 +1436,7 @@
       state.inviteName = localStorage.getItem(STORAGE_KEYS.inviteName) || '';
       state.inviteToken = localStorage.getItem(STORAGE_KEYS.inviteToken) || '';
       els.tokenInput.value = state.inviteToken;
-      els.dateInput.value = new Date().toISOString().slice(0, 10);
+      els.dateInput.value = normalizeIsoDate(new Date());
       syncRoleUI();
       updateExportLockUI();
     }
@@ -1324,7 +1448,9 @@
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       els.calMonthLabel.textContent = new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
-      const datesWithMemories = new Set(state.memories.map(m => m.activityDate));
+      const visibleMemories = getVisibleMemories();
+      const datesWithMemories = new Set(visibleMemories.map(m => m.activityDate));
+      const gradIso = normalizeIsoDate(state.gradDate);
       els.calDaysGrid.innerHTML = '';
 
       for (let i = 0; i < firstDay; i++) {
@@ -1339,16 +1465,24 @@
         btn.type = 'button';
         btn.className = 'cal-day';
         btn.textContent = String(day);
-        if (datesWithMemories.has(iso)) btn.classList.add('has-entries');
+
+        const hasPosts = datesWithMemories.has(iso);
+        if (hasPosts) {
+          btn.classList.add('has-entries');
+          btn.title = `View posts from ${formatDisplayDate(iso)}`;
+        }
         if (state.selectedDateFilter === iso) btn.classList.add('selected');
-        if (iso === state.gradDate) btn.classList.add('grad-day');
+        if (iso === gradIso) btn.classList.add('grad-day');
 
         btn.addEventListener('click', () => {
           state.selectedDateFilter = state.selectedDateFilter === iso ? '' : iso;
-          if (state.selectedDateFilter) els.dateInput.value = iso;
-          state.flipIndex = 0;
+          if (state.selectedDateFilter) {
+            els.dateInput.value = iso;
+            state.flipIndex = 0;
+          }
           renderCalendar();
           renderScrapbook();
+          els.scrapbookContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         els.calDaysGrid.appendChild(btn);
       }
@@ -1422,8 +1556,12 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Failed to load feed');
 
-        state.memories = Array.isArray(data.memories) ? data.memories : [];
-        state.isHost = Boolean(data.isHost);
+        const rawMemories = Array.isArray(data.memories) ? data.memories : [];
+        state.memories = rawMemories.map(m => ({
+          ...m,
+          activityDate: normalizeIsoDate(m.activityDate)
+        }));
+        state.isHost = Boolean(data.isHost) && Boolean(hostPin);
         state.invites = Array.isArray(data.invites) ? data.invites : [];
 
         if (data.inviteSession && data.inviteSession.valid) {
@@ -1434,12 +1572,13 @@
         }
 
         if (data.publicConfig) {
-          if (data.publicConfig.gradDate) state.gradDate = data.publicConfig.gradDate;
+          if (data.publicConfig.gradDate) state.gradDate = normalizeIsoDate(data.publicConfig.gradDate);
           state.exportUnlocked = Boolean(data.publicConfig.exportUnlocked);
         }
 
-        if (state.memories.length) {
-          const latestParts = state.memories[0].activityDate.split('-').map(Number);
+        const visible = getVisibleMemories();
+        if (visible.length) {
+          const latestParts = visible[0].activityDate.split('-').map(Number);
           if (latestParts.length === 3) {
             state.calYear = latestParts[0];
             state.calMonth = latestParts[1] - 1;
@@ -1452,10 +1591,10 @@
         renderCalendar();
         renderScrapbook();
 
-        const dayCount = new Set(state.memories.map(m => m.activityDate)).size;
-        els.bookStats.textContent = `${state.memories.length} memories across ${dayCount} ${dayCount === 1 ? 'day' : 'days'}`;
-        els.statusBanner.textContent = state.memories.length
-          ? `Open to ${state.memories.length} memories • Tap any calendar date on the left page to jump.`
+        const dayCount = new Set(visible.map(m => m.activityDate)).size;
+        els.bookStats.textContent = `${visible.length} memories across ${dayCount} ${dayCount === 1 ? 'day' : 'days'}`;
+        els.statusBanner.textContent = visible.length
+          ? `Open to ${visible.length} memories • Tap any red-circled calendar date on the left page to jump.`
           : 'Blank first page — tap "+ Add Memory" to paste the first Polaroid or note.';
       } catch (err) {
         els.statusBanner.textContent = `Could not reach Apps Script feed (${err.message}).`;
@@ -1466,7 +1605,8 @@
 
     function populateAuthorFilter() {
       const current = state.authorFilter;
-      const names = [...new Set(state.memories.map(m => m.author).filter(Boolean))].sort();
+      const visible = getVisibleMemories();
+      const names = [...new Set(visible.map(m => m.author).filter(Boolean))].sort();
       els.authorFilter.innerHTML = '<option value="">Everyone</option>';
       names.forEach(name => {
         const opt = document.createElement('option');
@@ -1544,7 +1684,8 @@
     }
 
     function renderScrapbook() {
-      const spreads = groupByDate(state.memories);
+      const visible = getVisibleMemories();
+      const spreads = groupByDate(visible);
       els.dayJump.innerHTML = '';
 
       if (!spreads.length) {
@@ -1562,7 +1703,7 @@
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'day-chip' + (state.viewMode === 'flip' && idx === state.flipIndex ? ' active' : '');
-        chip.textContent = sp.date;
+        chip.textContent = formatDisplayDate(sp.date);
         chip.addEventListener('click', () => {
           if (state.viewMode === 'flip') {
             state.flipIndex = idx;
@@ -1605,16 +1746,52 @@
       });
     }
 
+    function getTargetAspectRatio() {
+      if (state.cropMode === 'portrait') return 3 / 4;
+      if (state.cropMode === 'landscape') return 4 / 3;
+      if (state.cropMode === 'square') return 1;
+      return null;
+    }
+
     function renderFilmCanvas() {
       if (!state.rawImage) {
         els.filmCanvas.style.display = 'none';
+        els.cropControls.style.display = 'none';
         els.previewHint.textContent = 'No photo selected';
         return;
       }
-      const maxW = 1200;
-      const scale = Math.min(1, maxW / state.rawImage.width);
-      const w = Math.round(state.rawImage.width * scale);
-      const h = Math.round(state.rawImage.height * scale);
+
+      els.cropControls.style.display = 'block';
+      const imgW = state.rawImage.width;
+      const imgH = state.rawImage.height;
+      const targetRatio = getTargetAspectRatio();
+
+      let sx = 0;
+      let sy = 0;
+      let sw = imgW;
+      let sh = imgH;
+
+      if (targetRatio) {
+        const imgRatio = imgW / imgH;
+        if (imgRatio > targetRatio) {
+          sw = Math.round(imgH * targetRatio);
+          sh = imgH;
+          sx = Math.round((imgW - sw) * state.cropOffsetX);
+        } else {
+          sw = imgW;
+          sh = Math.round(imgW / targetRatio);
+          sy = Math.round((imgH - sh) * state.cropOffsetY);
+        }
+        els.cropSlidersRow.style.display = 'grid';
+      } else {
+        els.cropSlidersRow.style.display = 'none';
+      }
+
+      const maxEdge = 1200;
+      const scale = Math.min(1, maxEdge / Math.max(sw, sh));
+      const w = Math.round(sw * scale);
+      const h = Math.round(sh * scale);
+
       const canvas = els.filmCanvas;
       canvas.width = w;
       canvas.height = h;
@@ -1624,7 +1801,8 @@
       if (preset === 'classic-chrome') ctx.filter = 'contrast(1.08) saturate(0.72) brightness(0.99)';
       else if (preset === 'bw') ctx.filter = 'grayscale(1) contrast(1.25) brightness(0.98)';
       else ctx.filter = 'contrast(1.06) saturate(1.22) sepia(0.16) brightness(1.03)';
-      ctx.drawImage(state.rawImage, 0, 0, w, h);
+
+      ctx.drawImage(state.rawImage, sx, sy, sw, sh, 0, 0, w, h);
       ctx.filter = 'none';
 
       const imgData = ctx.getImageData(0, 0, w, h);
@@ -1650,8 +1828,11 @@
         ctx.textAlign = 'right';
         ctx.fillText(`'${stampText}`, w - Math.round(w * 0.03), h - Math.round(h * 0.03));
       }
+
       canvas.style.display = 'block';
-      els.previewHint.textContent = 'Film grade & grain baked into upload';
+      els.previewHint.textContent = targetRatio
+        ? 'Drag photo or adjust sliders to frame your crop'
+        : 'Full uncropped photo with film grade & grain';
     }
 
     async function moderateMemory(id, action) {
@@ -1669,6 +1850,56 @@
         alert(err.message);
       }
     }
+
+    // Crop controls & drag framing
+    els.cropRatioGroup.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ratio]');
+      if (!btn) return;
+      state.cropMode = btn.dataset.ratio;
+      els.cropRatioGroup.querySelectorAll('.crop-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderFilmCanvas();
+    });
+
+    els.cropXSlider.addEventListener('input', () => {
+      state.cropOffsetX = Number(els.cropXSlider.value) / 100;
+      renderFilmCanvas();
+    });
+
+    els.cropYSlider.addEventListener('input', () => {
+      state.cropOffsetY = Number(els.cropYSlider.value) / 100;
+      renderFilmCanvas();
+    });
+
+    let dragState = null;
+    els.filmCanvas.addEventListener('pointerdown', e => {
+      if (!state.rawImage || !getTargetAspectRatio()) return;
+      dragState = {
+        x: e.clientX,
+        y: e.clientY,
+        startX: state.cropOffsetX,
+        startY: state.cropOffsetY
+      };
+      els.filmCanvas.setPointerCapture(e.pointerId);
+    });
+
+    els.filmCanvas.addEventListener('pointermove', e => {
+      if (!dragState) return;
+      const dx = e.clientX - dragState.x;
+      const dy = e.clientY - dragState.y;
+      state.cropOffsetX = Math.min(1, Math.max(0, dragState.startX - dx / 220));
+      state.cropOffsetY = Math.min(1, Math.max(0, dragState.startY - dy / 220));
+      els.cropXSlider.value = String(Math.round(state.cropOffsetX * 100));
+      els.cropYSlider.value = String(Math.round(state.cropOffsetY * 100));
+      renderFilmCanvas();
+    });
+
+    els.filmCanvas.addEventListener('pointerup', e => {
+      if (dragState) {
+        try { els.filmCanvas.releasePointerCapture(e.pointerId); } catch {}
+        dragState = null;
+      }
+    });
 
     // Calendar & navigation
     els.calPrevBtn.addEventListener('click', () => {
@@ -1823,6 +2054,7 @@
       localStorage.removeItem(STORAGE_KEYS.hostPin);
       state.isHost = false;
       state.invites = [];
+      state.selectedDateFilter = '';
       els.hostModal.classList.remove('open');
       await loadFeed();
     });
@@ -1853,7 +2085,18 @@
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
-        img.onload = () => { state.rawImage = img; renderFilmCanvas(); };
+        img.onload = () => {
+          state.rawImage = img;
+          state.cropOffsetX = 0.5;
+          state.cropOffsetY = 0.5;
+          els.cropXSlider.value = '50';
+          els.cropYSlider.value = '50';
+          state.cropMode = img.height >= img.width ? 'portrait' : 'landscape';
+          els.cropRatioGroup.querySelectorAll('.crop-pill').forEach(p => {
+            p.classList.toggle('active', p.dataset.ratio === state.cropMode);
+          });
+          renderFilmCanvas();
+        };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
@@ -1877,7 +2120,7 @@
       let imageBase64 = '';
       if (state.rawImage) {
         renderFilmCanvas();
-        imageBase64 = els.filmCanvas.toDataURL('image/jpeg', 0.82);
+        imageBase64 = els.filmCanvas.toDataURL('image/jpeg', 0.84);
       }
 
       els.submitMemoryBtn.disabled = true;
