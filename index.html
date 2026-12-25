@@ -248,7 +248,6 @@
       justify-content: space-between;
     }
 
-    /* Editorial Masthead Title Lockup */
     .brand {
       display: flex;
       flex-direction: column;
@@ -1251,10 +1250,6 @@
         <rect x="3" y="11" width="18" height="11" rx="2" />
         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
       </symbol>
-      <symbol id="ico-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" />
-        <path d="M7 11V7a5 5 0 0 1 9.9-1" />
-      </symbol>
       <symbol id="ico-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
@@ -1298,6 +1293,10 @@
       </symbol>
       <symbol id="ico-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z" />
+      </symbol>
+      <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
       </symbol>
     </defs>
   </svg>
@@ -1368,9 +1367,9 @@
           <svg class="iu-icon" aria-hidden="true"><use href="#ico-link" /></svg>
           Invite Friends
         </button>
-        <button class="btn" id="hostBtn" type="button">
-          <svg class="iu-icon" id="hostBtnIcon" aria-hidden="true"><use href="#ico-lock" /></svg>
-          <span id="hostBtnText">Host PIN</span>
+        <button class="btn" id="accountBtn" type="button">
+          <svg class="iu-icon" id="accountBtnIcon" aria-hidden="true"><use href="#ico-user" /></svg>
+          <span id="accountBtnText">Sign In</span>
         </button>
         <button class="btn btn-primary" id="openAddBtn" type="button">
           <svg class="iu-icon" aria-hidden="true"><use href="#ico-plus" /></svg>
@@ -1393,8 +1392,8 @@
             <h2 id="bookplateTitle">Senior Spring Scrapbook</h2>
             <div class="spread-meta" id="bookStats">0 memories collected</div>
             <div class="who-row">
-              <span>Viewing: <strong id="whoLabel">Reader</strong></span>
-              <button type="button" id="changeWhoBtn">(invite / code)</button>
+              <span>Viewing: <strong id="whoLabel">Public Reader</strong></span>
+              <button type="button" id="changeWhoBtn">Sign in</button>
             </div>
           </div>
 
@@ -1462,6 +1461,11 @@
                 <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-stack" /></svg>
                 All Pages
               </button>
+              <select id="boardFilter" aria-label="Board visibility filter" style="display:none;">
+                <option value="all">Shared + My Private</option>
+                <option value="private">My Private Board Only</option>
+                <option value="public">Shared Public Only</option>
+              </select>
               <select id="authorFilter" aria-label="Filter by person">
                 <option value="">Everyone</option>
               </select>
@@ -1509,17 +1513,17 @@
       <h2>Personal Invite Links</h2>
       <div id="inviteHostSection" style="display:none;">
         <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">
-          Create a named invite link with a unique verification code for each friend.
+          Create a one-time invite link for each friend so they can set their own personal PIN and private memories board.
         </p>
         <div class="field">
           <label for="inviteNameInput">Friend’s Name</label>
-          <input id="inviteNameInput" type="text" placeholder="e.g., Jake" />
+          <input id="inviteNameInput" type="text" placeholder="e.g., Rohit" />
         </div>
         <div class="modal-footer" style="margin-top:6px; margin-bottom:12px;">
-          <button type="button" class="btn-primary btn" id="generateInviteBtn">Generate Personal Link</button>
+          <button type="button" class="btn-primary btn" id="generateInviteBtn">Generate Invite Link</button>
         </div>
         <div id="latestInviteBox" style="display:none;" class="field">
-          <label>Latest Invite Link &amp; Verification Code</label>
+          <label>Personal Setup Link</label>
           <div class="link-box" id="inviteLinkPreview"></div>
           <div class="modal-footer" style="margin-top:8px;">
             <button type="button" class="btn-ghost" id="shareInviteBtn" style="display:none;">Share…</button>
@@ -1530,11 +1534,60 @@
       </div>
       <div id="inviteGuestSection">
         <p style="font-size:0.92rem; color:var(--muted); margin-top:0;">
-          Anyone can view public pages, and friends with a personal invite link can add memories.
+          Ask Raghav for a personal invite link to create your login and private board. If you already set up your PIN, tap <strong>Sign In</strong> in the top bar.
         </p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-ghost" id="closeInviteBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Claim Invite / Set Personal PIN Modal -->
+  <div class="backdrop" id="claimModal" aria-hidden="true">
+    <div class="modal">
+      <h2 id="claimModalTitle">Set Your Personal PIN</h2>
+      <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">
+        Choose a personal PIN (at least 4 digits/characters). You’ll use your name + this PIN to sign in and access your private memories board from any device.
+      </p>
+      <div class="field">
+        <label for="claimNameDisplay">Your Name</label>
+        <input id="claimNameDisplay" type="text" readonly />
+      </div>
+      <div class="field">
+        <label for="claimPinInput">Create Personal PIN</label>
+        <input id="claimPinInput" type="password" autocomplete="new-password" placeholder="e.g., 1234" />
+      </div>
+      <div class="field">
+        <label for="claimPinConfirmInput">Confirm PIN</label>
+        <input id="claimPinConfirmInput" type="password" autocomplete="new-password" placeholder="Re-enter PIN" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="closeClaimBtn">Cancel</button>
+        <button type="button" class="btn-primary btn" id="submitClaimBtn">Save PIN &amp; Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Member / Host Sign-In Modal -->
+  <div class="backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <h2 id="loginModalTitle">Member Sign In</h2>
+      <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">
+        Sign in with your name and personal PIN to post memories and view your private board.
+      </p>
+      <div class="field">
+        <label for="loginNameInput">Name</label>
+        <input id="loginNameInput" type="text" autocomplete="username" placeholder="e.g., Rohit or Raghav" />
+      </div>
+      <div class="field">
+        <label for="loginPinInput">Personal PIN</label>
+        <input id="loginPinInput" type="password" autocomplete="current-password" placeholder="Enter your PIN" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="signOutBtn" style="display:none;">Sign Out</button>
+        <button type="button" class="btn-ghost" id="closeLoginBtn">Cancel</button>
+        <button type="button" class="btn-primary btn" id="submitLoginBtn">Sign In</button>
       </div>
     </div>
   </div>
@@ -1544,18 +1597,14 @@
     <div class="modal">
       <h2>Add to Senior Spring Scrapbook</h2>
       <form id="memoryForm">
-        <div class="field" id="inviteTokenField">
-          <label for="tokenInput">Personal Verification Code</label>
-          <input id="tokenInput" type="text" placeholder="e.g., A7K9-M4P2" />
-        </div>
         <div class="field" id="hostAuthorField" style="display:none;">
           <label for="authorInput">Host Name</label>
           <input id="authorInput" type="text" value="Raghav" />
         </div>
-        <div class="field" id="hostVisibilityField" style="display:none;">
+        <div class="field">
           <label>
-            <input type="checkbox" id="privateHostCheck" checked />
-            Private (Raghav only — hidden from friends and public viewers)
+            <input type="checkbox" id="privateEntryCheck" />
+            Private Board (only visible to <span id="privateOwnerName">me</span> — hidden from everyone else)
           </label>
         </div>
         <div class="field">
@@ -1626,28 +1675,13 @@
     </div>
   </div>
 
-  <!-- Host PIN Modal -->
-  <div class="backdrop" id="hostModal" aria-hidden="true">
-    <div class="modal">
-      <h2>Host Mode</h2>
-      <div class="field">
-        <label for="hostPinInput">Host PIN</label>
-        <input id="hostPinInput" type="password" autocomplete="off" placeholder="Enter Host PIN" />
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-ghost" id="clearHostPinBtn">Lock Host Mode</button>
-        <button type="button" class="btn-ghost" id="closeHostBtn">Cancel</button>
-        <button type="button" class="btn-primary btn" id="saveHostPinBtn">Unlock</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwohkbmO5oqrylAFjdk_QP3efShshL1FBR0PcOx2wGMReXPDpC2kYLgveEZtIssnJltTQ/exec';
 
     const STORAGE_KEYS = {
-      inviteName: 'iu27_invite_name',
-      inviteToken: 'iu27_invite_token',
+      role: 'iu27_auth_role',
+      memberName: 'iu27_member_name',
+      memberPin: 'iu27_member_pin',
       hostPin: 'iu27_scrapbook_host_pin'
     };
 
@@ -1655,13 +1689,16 @@
     let state = {
       memories: [],
       invites: [],
-      isHost: false,
-      inviteName: '',
-      inviteToken: '',
+      role: 'public', // 'host' | 'member' | 'public'
+      userName: '',
+      userPin: '',
+      pendingInviteToken: '',
+      pendingInviteName: '',
       gradDate: '2027-05-08',
       exportUnlocked: false,
       viewMode: 'flip',
       flipIndex: 0,
+      boardFilter: 'all',
       authorFilter: '',
       selectedDateFilter: '',
       calYear: now.getFullYear(),
@@ -1697,6 +1734,7 @@
       nextDayBtn: document.getElementById('nextDayBtn'),
       viewAllBtn: document.getElementById('viewAllBtn'),
       viewFlipBtn: document.getElementById('viewFlipBtn'),
+      boardFilter: document.getElementById('boardFilter'),
       authorFilter: document.getElementById('authorFilter'),
       activeDateBadge: document.getElementById('activeDateBadge'),
       whoLabel: document.getElementById('whoLabel'),
@@ -1716,9 +1754,9 @@
       vaultModal: document.getElementById('vaultModal'),
       vaultCountdownText: document.getElementById('vaultCountdownText'),
       closeVaultBtn: document.getElementById('closeVaultBtn'),
-      hostBtn: document.getElementById('hostBtn'),
-      hostBtnIcon: document.querySelector('#hostBtnIcon use'),
-      hostBtnText: document.getElementById('hostBtnText'),
+      accountBtn: document.getElementById('accountBtn'),
+      accountBtnIcon: document.querySelector('#accountBtnIcon use'),
+      accountBtnText: document.getElementById('accountBtnText'),
       openInviteBtn: document.getElementById('openInviteBtn'),
       inviteModal: document.getElementById('inviteModal'),
       inviteHostSection: document.getElementById('inviteHostSection'),
@@ -1731,20 +1769,27 @@
       shareInviteBtn: document.getElementById('shareInviteBtn'),
       inviteListContainer: document.getElementById('inviteListContainer'),
       closeInviteBtn: document.getElementById('closeInviteBtn'),
+      claimModal: document.getElementById('claimModal'),
+      claimModalTitle: document.getElementById('claimModalTitle'),
+      claimNameDisplay: document.getElementById('claimNameDisplay'),
+      claimPinInput: document.getElementById('claimPinInput'),
+      claimPinConfirmInput: document.getElementById('claimPinConfirmInput'),
+      closeClaimBtn: document.getElementById('closeClaimBtn'),
+      submitClaimBtn: document.getElementById('submitClaimBtn'),
+      loginModal: document.getElementById('loginModal'),
+      loginModalTitle: document.getElementById('loginModalTitle'),
+      loginNameInput: document.getElementById('loginNameInput'),
+      loginPinInput: document.getElementById('loginPinInput'),
+      signOutBtn: document.getElementById('signOutBtn'),
+      closeLoginBtn: document.getElementById('closeLoginBtn'),
+      submitLoginBtn: document.getElementById('submitLoginBtn'),
       addModal: document.getElementById('addModal'),
-      inviteTokenField: document.getElementById('inviteTokenField'),
-      tokenInput: document.getElementById('tokenInput'),
       hostAuthorField: document.getElementById('hostAuthorField'),
       authorInput: document.getElementById('authorInput'),
-      hostVisibilityField: document.getElementById('hostVisibilityField'),
-      privateHostCheck: document.getElementById('privateHostCheck'),
-      hostModal: document.getElementById('hostModal'),
+      privateEntryCheck: document.getElementById('privateEntryCheck'),
+      privateOwnerName: document.getElementById('privateOwnerName'),
       openAddBtn: document.getElementById('openAddBtn'),
       closeAddBtn: document.getElementById('closeAddBtn'),
-      closeHostBtn: document.getElementById('closeHostBtn'),
-      saveHostPinBtn: document.getElementById('saveHostPinBtn'),
-      clearHostPinBtn: document.getElementById('clearHostPinBtn'),
-      hostPinInput: document.getElementById('hostPinInput'),
       memoryForm: document.getElementById('memoryForm'),
       dateInput: document.getElementById('dateInput'),
       locationInput: document.getElementById('locationInput'),
@@ -1833,17 +1878,20 @@
       return clean.endsWith('s') || clean.endsWith('S') ? `${clean}’ Senior Spring` : `${clean}’s Senior Spring`;
     }
 
+    function isSignedIn() {
+      return state.role === 'host' || state.role === 'member';
+    }
+
     function updateBookplateHeader() {
-      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
-      if (state.isHost && hostPin) {
-        const hostName = (els.authorInput.value || 'Raghav').trim() || 'Raghav';
+      if (state.role === 'host') {
+        const hostName = (els.authorInput.value || state.userName || 'Raghav').trim();
         els.bookplateTagText.textContent = 'Host Edition • IU ’27';
         els.bookplateTitle.textContent = formatPossessive(hostName);
         els.printTitle.textContent = `${formatPossessive(hostName)} — IU ’27`;
-      } else if (state.inviteName && state.inviteToken) {
-        els.bookplateTagText.textContent = 'Invited Contributor • IU ’27';
-        els.bookplateTitle.textContent = formatPossessive(state.inviteName);
-        els.printTitle.textContent = `${formatPossessive(state.inviteName)} — IU ’27`;
+      } else if (state.role === 'member' && state.userName) {
+        els.bookplateTagText.textContent = 'Member Edition • IU ’27';
+        els.bookplateTitle.textContent = formatPossessive(state.userName);
+        els.printTitle.textContent = `${formatPossessive(state.userName)} — IU ’27`;
       } else {
         els.bookplateTagText.textContent = 'Shared Scrapbook • IU ’27';
         els.bookplateTitle.textContent = 'Senior Spring Scrapbook';
@@ -1852,8 +1900,18 @@
     }
 
     function getVisibleMemories() {
-      if (state.isHost) return state.memories;
-      return state.memories.filter(m => String(m.visibility || 'public').toLowerCase() !== 'private');
+      const signedIn = isSignedIn();
+      const myNameLower = state.userName.toLowerCase();
+
+      return state.memories.filter(m => {
+        const vis = String(m.visibility || 'public').toLowerCase();
+        const isMine = signedIn && String(m.author || '').trim().toLowerCase() === myNameLower;
+
+        if (vis === 'private' && !isMine) return false;
+        if (state.boardFilter === 'private') return vis === 'private' && isMine;
+        if (state.boardFilter === 'public') return vis !== 'private';
+        return true;
+      });
     }
 
     function filmCssFilter(preset) {
@@ -1915,40 +1973,66 @@
     }
 
     function syncRoleUI() {
-      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
-      if (state.isHost && hostPin) {
-        const hostName = (els.authorInput.value || 'Raghav').trim() || 'Raghav';
-        els.hostBtnIcon.setAttribute('href', '#ico-crown');
-        els.hostBtnText.textContent = hostName;
+      if (state.role === 'host') {
+        const hostName = (els.authorInput.value || state.userName || 'Raghav').trim();
+        els.accountBtnIcon.setAttribute('href', '#ico-crown');
+        els.accountBtnText.textContent = `${hostName} (Host)`;
         els.whoLabel.textContent = `${hostName} (Host)`;
-        els.inviteTokenField.style.display = 'none';
+        els.changeWhoBtn.textContent = 'Account';
         els.hostAuthorField.style.display = 'block';
-        els.hostVisibilityField.style.display = 'block';
-      } else {
-        els.hostBtnIcon.setAttribute('href', '#ico-lock');
-        els.hostBtnText.textContent = 'Host PIN';
-        els.inviteTokenField.style.display = 'block';
+        els.boardFilter.style.display = 'inline-block';
+        els.privateOwnerName.textContent = hostName;
+      } else if (state.role === 'member' && state.userName) {
+        els.accountBtnIcon.setAttribute('href', '#ico-user');
+        els.accountBtnText.textContent = state.userName;
+        els.whoLabel.textContent = state.userName;
+        els.changeWhoBtn.textContent = 'Account';
         els.hostAuthorField.style.display = 'none';
-        els.hostVisibilityField.style.display = 'none';
-        els.whoLabel.textContent = (state.inviteName && state.inviteToken)
-          ? `${state.inviteName}`
-          : 'Reader';
+        els.boardFilter.style.display = 'inline-block';
+        els.privateOwnerName.textContent = state.userName;
+      } else {
+        els.accountBtnIcon.setAttribute('href', '#ico-user');
+        els.accountBtnText.textContent = 'Sign In';
+        els.whoLabel.textContent = 'Public Reader';
+        els.changeWhoBtn.textContent = 'Sign in';
+        els.hostAuthorField.style.display = 'none';
+        els.boardFilter.style.display = 'none';
+        state.boardFilter = 'all';
+        els.boardFilter.value = 'all';
+        els.privateOwnerName.textContent = 'me';
       }
       updateBookplateHeader();
     }
 
-    function initFromUrl() {
+    function initFromUrlAndStorage() {
       const params = new URLSearchParams(window.location.search);
       const urlBy = (params.get('by') || '').trim();
       const urlToken = (params.get('token') || '').trim().toUpperCase();
-      if (urlBy) localStorage.setItem(STORAGE_KEYS.inviteName, urlBy);
-      if (urlToken) localStorage.setItem(STORAGE_KEYS.inviteToken, urlToken);
       if (urlBy || urlToken) {
+        state.pendingInviteName = urlBy;
+        state.pendingInviteToken = urlToken;
         window.history.replaceState({}, '', window.location.origin + window.location.pathname);
       }
-      state.inviteName = localStorage.getItem(STORAGE_KEYS.inviteName) || '';
-      state.inviteToken = localStorage.getItem(STORAGE_KEYS.inviteToken) || '';
-      els.tokenInput.value = state.inviteToken;
+
+      const savedRole = localStorage.getItem(STORAGE_KEYS.role) || 'public';
+      const savedName = localStorage.getItem(STORAGE_KEYS.memberName) || '';
+      const savedPin = localStorage.getItem(STORAGE_KEYS.memberPin) || '';
+      const savedHostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
+
+      if (savedRole === 'host' && savedHostPin) {
+        state.role = 'host';
+        state.userName = savedName || 'Raghav';
+        state.userPin = savedHostPin;
+      } else if (savedRole === 'member' && savedName && savedPin) {
+        state.role = 'member';
+        state.userName = savedName;
+        state.userPin = savedPin;
+      } else {
+        state.role = 'public';
+        state.userName = '';
+        state.userPin = '';
+      }
+
       els.dateInput.value = normalizeIsoDate(new Date());
       syncRoleUI();
       updateExportLockUI();
@@ -2013,7 +2097,7 @@
     function renderInviteList() {
       els.inviteListContainer.innerHTML = '';
       if (!state.invites.length) {
-        els.inviteListContainer.innerHTML = '<div class="spread-meta">No personal invites created yet.</div>';
+        els.inviteListContainer.innerHTML = '<div class="spread-meta">No friend accounts created yet.</div>';
         return;
       }
 
@@ -2021,21 +2105,23 @@
         const row = document.createElement('div');
         row.className = 'invite-row';
         const link = `${window.location.origin}${window.location.pathname}?by=${encodeURIComponent(inv.name)}&token=${encodeURIComponent(inv.token)}`;
+        const statusLabel = inv.status !== 'active'
+          ? 'revoked'
+          : (inv.claimed ? 'PIN set • active' : 'awaiting PIN setup');
         row.innerHTML = `
           <div>
             <strong>${escapeHtml(inv.name)}</strong>
-            <span class="invite-code">${escapeHtml(inv.token)}</span>
-            <span class="spread-meta">(${escapeHtml(inv.status)} • ${inv.postCount} posts)</span>
+            <span class="spread-meta">(${statusLabel} • ${inv.postCount} posts)</span>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="mod-btn" data-copy="${escapeHtml(link)}">Copy Link</button>
+            ${inv.status === 'active' && !inv.claimed ? `<button type="button" class="mod-btn" data-copy="${escapeHtml(link)}">Copy Setup Link</button>` : ''}
             ${inv.status === 'active' ? `<button type="button" class="mod-btn danger" data-revoke="${escapeHtml(inv.inviteId)}">Revoke</button>` : ''}
           </div>
         `;
         row.querySelector('[data-copy]')?.addEventListener('click', async e => {
           try { await navigator.clipboard.writeText(e.target.dataset.copy); } catch {}
           e.target.textContent = 'Copied!';
-          setTimeout(() => { e.target.textContent = 'Copy Link'; }, 1400);
+          setTimeout(() => { e.target.textContent = 'Copy Setup Link'; }, 1400);
         });
         row.querySelector('[data-revoke]')?.addEventListener('click', async e => {
           await revokeInvite(e.target.dataset.revoke);
@@ -2063,10 +2149,16 @@
 
     async function loadFeed() {
       els.statusBanner.textContent = 'Syncing memories…';
-      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
       const url = new URL(API_URL);
-      if (hostPin) url.searchParams.set('hostPin', hostPin);
-      if (state.inviteToken) url.searchParams.set('token', state.inviteToken);
+      if (state.role === 'host' && state.userPin) {
+        url.searchParams.set('hostPin', state.userPin);
+      } else if (state.role === 'member' && state.userName && state.userPin) {
+        url.searchParams.set('memberName', state.userName);
+        url.searchParams.set('memberPin', state.userPin);
+      }
+      if (state.pendingInviteToken) {
+        url.searchParams.set('token', state.pendingInviteToken);
+      }
 
       try {
         const res = await fetch(url.toString(), { cache: 'no-store' });
@@ -2078,19 +2170,43 @@
           ...m,
           activityDate: normalizeIsoDate(m.activityDate)
         }));
-        state.isHost = Boolean(data.isHost) && Boolean(hostPin);
-        state.invites = Array.isArray(data.invites) ? data.invites : [];
 
-        if (data.inviteSession && data.inviteSession.valid) {
-          state.inviteName = data.inviteSession.name;
-          state.inviteToken = data.inviteSession.token;
-          localStorage.setItem(STORAGE_KEYS.inviteName, state.inviteName);
-          localStorage.setItem(STORAGE_KEYS.inviteToken, state.inviteToken);
+        if (data.session && data.session.authenticated) {
+          state.role = data.session.role;
+          state.userName = data.session.name;
+        } else if (state.role !== 'public') {
+          // Stored credentials were revoked or invalid
+          state.role = 'public';
+          state.userName = '';
+          state.userPin = '';
+          localStorage.removeItem(STORAGE_KEYS.role);
+          localStorage.removeItem(STORAGE_KEYS.memberName);
+          localStorage.removeItem(STORAGE_KEYS.memberPin);
+          localStorage.removeItem(STORAGE_KEYS.hostPin);
         }
+
+        state.invites = Array.isArray(data.invites) ? data.invites : [];
 
         if (data.publicConfig) {
           if (data.publicConfig.gradDate) state.gradDate = normalizeIsoDate(data.publicConfig.gradDate);
           state.exportUnlocked = Boolean(data.publicConfig.exportUnlocked);
+        }
+
+        // If arriving from a personal invite link, prompt them to create their PIN (or sign in if already claimed)
+        if (data.session && data.session.pendingInvite) {
+          const inv = data.session.pendingInvite;
+          state.pendingInviteToken = inv.token;
+          state.pendingInviteName = inv.name;
+          if (!inv.claimed) {
+            els.claimModalTitle.textContent = `Welcome, ${inv.name} — Set Your PIN`;
+            els.claimNameDisplay.value = inv.name;
+            els.claimPinInput.value = '';
+            els.claimPinConfirmInput.value = '';
+            els.claimModal.classList.add('open');
+          } else {
+            openLoginModal(inv.name);
+          }
+          state.pendingInviteToken = '';
         }
 
         const visible = getVisibleMemories();
@@ -2242,13 +2358,16 @@
         card.appendChild(actions);
       }
 
-      if (state.isHost) {
+      const isHost = state.role === 'host';
+      const isOwner = isSignedIn() && String(item.author || '').trim().toLowerCase() === state.userName.toLowerCase();
+
+      if (isHost || isOwner) {
         const mod = document.createElement('div');
         mod.className = 'mod-bar';
         mod.innerHTML = `
-          <button type="button" class="mod-btn" data-action="togglePin" data-id="${escapeHtml(item.id)}">
+          ${isHost ? `<button type="button" class="mod-btn" data-action="togglePin" data-id="${escapeHtml(item.id)}">
             <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-pin" /></svg>${item.pinned ? 'Unpin' : 'Pin'}
-          </button>
+          </button>` : ''}
           <button type="button" class="mod-btn" data-action="toggleVisibility" data-id="${escapeHtml(item.id)}">
             <svg class="iu-icon iu-icon-sm" aria-hidden="true"><use href="#ico-eye-off" /></svg>${item.visibility === 'private' ? 'Make Public' : 'Make Private'}
           </button>
@@ -2412,20 +2531,35 @@
         : 'Full uncropped photo with film grade & grain';
     }
 
+    function buildAuthPayload() {
+      if (state.role === 'host') return { hostPin: state.userPin };
+      if (state.role === 'member') return { memberName: state.userName, memberPin: state.userPin };
+      return {};
+    }
+
     async function moderateMemory(id, action) {
-      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, id, hostPin })
+          body: JSON.stringify({ action, id, ...buildAuthPayload() })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Moderation failed');
+        if (!data.ok) throw new Error(data.error || 'Action failed');
         await loadFeed();
       } catch (err) {
         alert(err.message);
       }
+    }
+
+    function openLoginModal(prefillName = '') {
+      els.loginModalTitle.textContent = isSignedIn() ? `Signed in as ${state.userName}` : 'Member Sign In';
+      els.loginNameInput.value = prefillName || state.userName || '';
+      els.loginPinInput.value = '';
+      els.signOutBtn.style.display = isSignedIn() ? 'inline-flex' : 'none';
+      els.loginModal.classList.add('open');
+      if (!els.loginNameInput.value) els.loginNameInput.focus();
+      else els.loginPinInput.focus();
     }
 
     els.openBookFromCoverBtn.addEventListener('click', slideOpenCover);
@@ -2528,23 +2662,23 @@
     els.closeVaultBtn.addEventListener('click', () => els.vaultModal.classList.remove('open'));
 
     els.openInviteBtn.addEventListener('click', () => {
-      els.inviteHostSection.style.display = state.isHost ? 'block' : 'none';
-      els.inviteGuestSection.style.display = state.isHost ? 'none' : 'block';
-      if (state.isHost) renderInviteList();
+      const isHost = state.role === 'host';
+      els.inviteHostSection.style.display = isHost ? 'block' : 'none';
+      els.inviteGuestSection.style.display = isHost ? 'none' : 'block';
+      if (isHost) renderInviteList();
       els.inviteModal.classList.add('open');
     });
     els.closeInviteBtn.addEventListener('click', () => els.inviteModal.classList.remove('open'));
 
     els.generateInviteBtn.addEventListener('click', async () => {
       const friendName = els.inviteNameInput.value.trim();
-      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
       if (!friendName) return alert('Enter the friend’s name first.');
       els.generateInviteBtn.disabled = true;
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'createInvite', name: friendName, hostPin })
+          body: JSON.stringify({ action: 'createInvite', name: friendName, hostPin: state.userPin })
         });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Could not create invite');
@@ -2552,7 +2686,7 @@
         const link = `${window.location.origin}${window.location.pathname}?by=${encodeURIComponent(data.invite.name)}&token=${encodeURIComponent(data.invite.token)}`;
         state.latestInviteUrl = link;
         state.invites = data.invites || [];
-        els.inviteLinkPreview.textContent = `${link}   [Code: ${data.invite.token}]`;
+        els.inviteLinkPreview.textContent = link;
         els.latestInviteBox.style.display = 'block';
         if (navigator.share) els.shareInviteBtn.style.display = 'inline-block';
         els.inviteNameInput.value = '';
@@ -2576,61 +2710,121 @@
       try {
         await navigator.share({
           title: 'Senior Spring Scrapbook — IU ’27',
-          text: 'Your personal invite to the Senior Spring Scrapbook:',
+          text: 'Set up your personal PIN for the Senior Spring Scrapbook:',
           url: state.latestInviteUrl
         });
       } catch {}
     });
 
-    els.openAddBtn.addEventListener('click', () => {
-      els.tokenInput.value = state.inviteToken;
-      els.dateInput.value = normalizeIsoDate(new Date());
-      els.addModal.classList.add('open');
-    });
-    els.closeAddBtn.addEventListener('click', () => els.addModal.classList.remove('open'));
-    els.changeWhoBtn.addEventListener('click', () => {
-      els.tokenInput.value = state.inviteToken;
-      els.dateInput.value = normalizeIsoDate(new Date());
-      els.addModal.classList.add('open');
-      els.tokenInput.focus();
-    });
+    // Claim Invite / Set Personal PIN
+    els.closeClaimBtn.addEventListener('click', () => els.claimModal.classList.remove('open'));
+    els.submitClaimBtn.addEventListener('click', async () => {
+      const pin = els.claimPinInput.value.trim();
+      const confirmPin = els.claimPinConfirmInput.value.trim();
+      if (pin.length < 4) return alert('Choose a PIN that is at least 4 characters.');
+      if (pin !== confirmPin) return alert('PINs do not match.');
 
-    els.hostBtn.addEventListener('click', () => {
-      els.hostPinInput.value = '';
-      els.hostModal.classList.add('open');
-    });
-    els.closeHostBtn.addEventListener('click', () => els.hostModal.classList.remove('open'));
-
-    els.saveHostPinBtn.addEventListener('click', async () => {
-      const pin = els.hostPinInput.value.trim();
-      if (!pin) return alert('Enter your Host PIN.');
+      els.submitClaimBtn.disabled = true;
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verifyHost', hostPin: pin })
+          body: JSON.stringify({
+            action: 'claimInvite',
+            token: state.pendingInviteToken,
+            pin: pin
+          })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Incorrect Host PIN.');
+        if (!data.ok) throw new Error(data.error || 'Could not set up PIN');
 
-        localStorage.setItem(STORAGE_KEYS.hostPin, pin);
-        state.isHost = true;
-        state.invites = data.invites || [];
-        els.hostModal.classList.remove('open');
+        state.role = 'member';
+        state.userName = data.member.name;
+        state.userPin = data.member.pin;
+        localStorage.setItem(STORAGE_KEYS.role, 'member');
+        localStorage.setItem(STORAGE_KEYS.memberName, state.userName);
+        localStorage.setItem(STORAGE_KEYS.memberPin, state.userPin);
+
+        els.claimModal.classList.remove('open');
         await loadFeed();
       } catch (err) {
         alert(err.message);
+      } finally {
+        els.submitClaimBtn.disabled = false;
       }
     });
 
-    els.clearHostPinBtn.addEventListener('click', async () => {
+    // Sign In / Sign Out
+    els.accountBtn.addEventListener('click', () => openLoginModal());
+    els.changeWhoBtn.addEventListener('click', () => openLoginModal());
+    els.closeLoginBtn.addEventListener('click', () => els.loginModal.classList.remove('open'));
+
+    els.submitLoginBtn.addEventListener('click', async () => {
+      const name = els.loginNameInput.value.trim();
+      const pin = els.loginPinInput.value.trim();
+      if (!name || !pin) return alert('Enter both your name and personal PIN.');
+
+      els.submitLoginBtn.disabled = true;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'loginMember', name, pin })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Sign in failed');
+
+        if (data.role === 'host') {
+          state.role = 'host';
+          state.userName = data.name;
+          state.userPin = data.hostPin;
+          localStorage.setItem(STORAGE_KEYS.role, 'host');
+          localStorage.setItem(STORAGE_KEYS.memberName, data.name);
+          localStorage.setItem(STORAGE_KEYS.hostPin, data.hostPin);
+          localStorage.removeItem(STORAGE_KEYS.memberPin);
+        } else {
+          state.role = 'member';
+          state.userName = data.name;
+          state.userPin = data.pin;
+          localStorage.setItem(STORAGE_KEYS.role, 'member');
+          localStorage.setItem(STORAGE_KEYS.memberName, data.name);
+          localStorage.setItem(STORAGE_KEYS.memberPin, data.pin);
+          localStorage.removeItem(STORAGE_KEYS.hostPin);
+        }
+
+        els.loginModal.classList.remove('open');
+        await loadFeed();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        els.submitLoginBtn.disabled = false;
+      }
+    });
+
+    els.signOutBtn.addEventListener('click', async () => {
+      localStorage.removeItem(STORAGE_KEYS.role);
+      localStorage.removeItem(STORAGE_KEYS.memberName);
+      localStorage.removeItem(STORAGE_KEYS.memberPin);
       localStorage.removeItem(STORAGE_KEYS.hostPin);
-      state.isHost = false;
+      state.role = 'public';
+      state.userName = '';
+      state.userPin = '';
       state.invites = [];
       state.selectedDateFilter = '';
-      els.hostModal.classList.remove('open');
+      els.loginModal.classList.remove('open');
       await loadFeed();
     });
+
+    els.openAddBtn.addEventListener('click', () => {
+      if (!isSignedIn()) {
+        openLoginModal();
+        return;
+      }
+      els.dateInput.value = normalizeIsoDate(new Date());
+      els.privateEntryCheck.checked = false;
+      els.addModal.classList.add('open');
+    });
+    els.closeAddBtn.addEventListener('click', () => els.addModal.classList.remove('open'));
 
     els.viewAllBtn.addEventListener('click', () => {
       state.viewMode = 'all';
@@ -2646,6 +2840,14 @@
     });
     els.prevDayBtn.addEventListener('click', () => { state.flipIndex += 1; renderScrapbook(); });
     els.nextDayBtn.addEventListener('click', () => { state.flipIndex = Math.max(0, state.flipIndex - 1); renderScrapbook(); });
+
+    els.boardFilter.addEventListener('change', () => {
+      state.boardFilter = els.boardFilter.value;
+      state.flipIndex = 0;
+      renderCalendars();
+      renderScrapbook();
+    });
+
     els.authorFilter.addEventListener('change', () => {
       state.authorFilter = els.authorFilter.value;
       state.flipIndex = 0;
@@ -2680,15 +2882,21 @@
 
     els.memoryForm.addEventListener('submit', async e => {
       e.preventDefault();
-      const hostPin = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
-      const token = els.tokenInput.value.trim().toUpperCase();
-      const author = els.authorInput.value.trim() || 'Raghav';
+      if (!isSignedIn()) {
+        els.addModal.classList.remove('open');
+        openLoginModal();
+        return;
+      }
+
+      const author = state.role === 'host'
+        ? (els.authorInput.value.trim() || state.userName || 'Raghav')
+        : state.userName;
       const activityDate = els.dateInput.value;
       const location = els.locationInput.value.trim();
       const questTag = els.questInput.value.trim();
       const caption = els.captionInput.value.trim();
       const filmPreset = els.filmPreset.value;
-      const visibility = (state.isHost && els.privateHostCheck.checked) ? 'private' : 'public';
+      const visibility = els.privateEntryCheck.checked ? 'private' : 'public';
 
       let imageBase64 = '';
       if (state.rawImage) {
@@ -2705,8 +2913,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'addMemory',
-            hostPin,
-            token,
+            ...buildAuthPayload(),
             author,
             activityDate,
             location,
@@ -2720,11 +2927,6 @@
         });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Could not save memory');
-
-        if (!state.isHost && token) {
-          state.inviteToken = token;
-          localStorage.setItem(STORAGE_KEYS.inviteToken, token);
-        }
 
         els.captionInput.value = '';
         els.locationInput.value = '';
@@ -2743,7 +2945,7 @@
     });
 
     installPwaManifest();
-    initFromUrl();
+    initFromUrlAndStorage();
     startGraduationCountdown();
     renderCalendars();
     loadFeed();
