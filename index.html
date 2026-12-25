@@ -70,18 +70,8 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    .iu-icon {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .iu-icon-sm {
-      width: 14px;
-      height: 14px;
-    }
+    .iu-icon { width: 16px; height: 16px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+    .iu-icon-sm { width: 14px; height: 14px; }
 
     .cover-overlay {
       position: fixed;
@@ -99,12 +89,7 @@
       overflow-y: auto;
     }
 
-    .cover-overlay.slide-open {
-      transform: translateX(-100%);
-      opacity: 0.96;
-      pointer-events: none;
-    }
-
+    .cover-overlay.slide-open { transform: translateX(-100%); opacity: 0.96; pointer-events: none; }
     .cover-overlay.hidden { display: none; }
 
     .cover-sheet {
@@ -129,94 +114,14 @@
       pointer-events: none;
     }
 
-    .cover-kicker {
-      font-family: var(--font-editorial-serif);
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--crimson);
-      margin-bottom: 2px;
-    }
-
-    .cover-title {
-      margin: 0;
-      font-family: var(--font-editorial-serif);
-      font-size: clamp(2.1rem, 5vw, 3rem);
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--crimson-dark);
-      line-height: 1.05;
-    }
-
-    .cover-meta {
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .cover-countdown-strip {
-      margin: 18px auto;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--paper-left);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--crimson-dark);
-    }
-
-    .cover-cal-box {
-      position: relative;
-      z-index: 1;
-      text-align: left;
-      background: var(--paper-left);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .cover-cal-sub {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .cover-actions {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .cover-open-btn {
-      background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-dark) 100%);
-      color: var(--paper);
-      border: 1px solid var(--crimson-dark);
-      padding: 11px 22px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
+    .cover-kicker { font-family: var(--font-editorial-serif); font-style: italic; font-size: 1.15rem; color: var(--crimson); margin-bottom: 2px; }
+    .cover-title { margin: 0; font-family: var(--font-editorial-serif); font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--crimson-dark); line-height: 1.05; }
+    .cover-meta { margin-top: 8px; font-family: var(--font-mono); font-size: 0.73rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .cover-countdown-strip { margin: 18px auto; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--paper-left); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.74rem; color: var(--crimson-dark); }
+    .cover-cal-box { position: relative; z-index: 1; text-align: left; background: var(--paper-left); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; }
+    .cover-cal-sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .cover-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .cover-open-btn { background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-dark) 100%); color: var(--paper); border: 1px solid var(--crimson-dark); padding: 11px 22px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.14s ease, filter 0.14s ease; }
     .cover-open-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
     header {
@@ -231,16 +136,7 @@
       box-shadow: 0 4px 16px rgba(34, 12, 14, 0.16);
     }
 
-    .header-inner {
-      max-width: 1480px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    .header-inner { max-width: 1480px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; }
     .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0; line-height: 1; }
     .brand-kicker { font-family: var(--font-editorial-serif); font-style: italic; font-weight: 400; font-size: 0.96rem; letter-spacing: 0.04em; color: #f4e6cc; margin-left: 2px; margin-bottom: -2px; }
     .brand-main-row { display: flex; align-items: baseline; gap: 10px; }
@@ -252,41 +148,21 @@
     button, input, select, textarea { font-family: inherit; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid rgba(255, 253, 248, 0.34);
-      background: rgba(255, 253, 248, 0.11);
-      color: var(--paper);
-      padding: 8px 14px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid rgba(255, 253, 248, 0.34); background: rgba(255, 253, 248, 0.11);
+      color: var(--paper); padding: 8px 14px; border-radius: 4px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease; white-space: nowrap;
     }
-
     .btn:hover { background: rgba(255, 253, 248, 0.2); transform: translateY(-1px); }
     .btn-locked { opacity: 0.92; border-style: dashed; }
     .btn-primary { background: var(--paper); color: var(--crimson-dark); border-color: var(--paper); font-weight: 600; }
     .btn-primary:hover { background: #f5ebd8; }
 
     .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink);
+      border: 1px solid var(--border); padding: 7px 13px; border-radius: 4px; font-size: 0.8rem; font-weight: 500;
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-
     .btn-ghost:hover { border-color: rgba(122, 34, 38, 0.38); background: #fdf8ee; }
     .btn-ghost.active { background: var(--crimson); color: var(--paper); border-color: var(--crimson); }
 
@@ -295,9 +171,7 @@
     .open-book { width: 100%; flex: 1; display: grid; grid-template-columns: minmax(290px, 350px) 1fr; border-radius: 6px; overflow: hidden; position: relative; background: var(--paper); border: 1px solid var(--border); }
 
     .open-book::after {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0; left: 350px; width: 22px; transform: translateX(-50%);
+      content: ''; position: absolute; top: 0; bottom: 0; left: 350px; width: 22px; transform: translateX(-50%);
       background: linear-gradient(90deg, rgba(36, 28, 23, 0) 0%, rgba(36, 28, 23, 0.08) 50%, rgba(36, 28, 23, 0) 100%);
       pointer-events: none; z-index: 10;
     }
@@ -724,11 +598,12 @@
   <!-- Claim Invite / Set Personal PIN Modal -->
   <div class="backdrop" id="claimModal" aria-hidden="true">
     <div class="modal">
-      <h2 id="claimModalTitle">Set Your Personal PIN</h2>
+      <h2 id="claimModalTitle">Claim Invite &amp; Set PIN</h2>
       <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;" id="claimTempPinNote">
-        Set your own PIN (at least 4 digits) below, or sign in directly with your temp PIN.
+        Enter your invite code and choose a personal PIN (at least 4 digits), or sign in with your temp PIN.
       </p>
-      <div class="field"><label for="claimNameDisplay">Your Name</label><input id="claimNameDisplay" type="text" readonly /></div>
+      <div class="field"><label for="claimTokenInput">Invite Code</label><input id="claimTokenInput" type="text" placeholder="e.g., 7ZRS-9CL2" /></div>
+      <div class="field"><label for="claimNameDisplay">Your Name</label><input id="claimNameDisplay" type="text" placeholder="e.g., Rohit" /></div>
       <div class="field"><label for="claimPinInput">Create Personal PIN</label><input id="claimPinInput" type="password" autocomplete="new-password" placeholder="e.g., 1234" /></div>
       <div class="field"><label for="claimPinConfirmInput">Confirm PIN</label><input id="claimPinConfirmInput" type="password" autocomplete="new-password" placeholder="Re-enter PIN" /></div>
       <div class="modal-footer">
@@ -743,10 +618,11 @@
   <div class="backdrop" id="loginModal" aria-hidden="true">
     <div class="modal">
       <h2 id="loginModalTitle">Member Sign In</h2>
-      <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">Sign in with your name and personal PIN (or 4-digit temp PIN).</p>
+      <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">Sign in with your name and personal PIN (or Raghav’s host PIN).</p>
       <div class="field"><label for="loginNameInput">Name</label><input id="loginNameInput" type="text" autocomplete="username" placeholder="e.g., Rohit or Raghav" /></div>
-      <div class="field"><label for="loginPinInput">Personal / Temp PIN</label><input id="loginPinInput" type="password" autocomplete="current-password" placeholder="Enter your PIN" /></div>
+      <div class="field"><label for="loginPinInput">Personal / Host PIN</label><input id="loginPinInput" type="password" autocomplete="current-password" placeholder="Enter your PIN" /></div>
       <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="openClaimFromLoginBtn">Claim Invite Code</button>
         <button type="button" class="btn-ghost" id="signOutBtn" style="display:none;">Sign Out</button>
         <button type="button" class="btn-ghost" id="closeLoginBtn">Cancel</button>
         <button type="button" class="btn-primary btn" id="submitLoginBtn">Sign In</button>
@@ -945,6 +821,7 @@
       claimModal: document.getElementById('claimModal'),
       claimModalTitle: document.getElementById('claimModalTitle'),
       claimTempPinNote: document.getElementById('claimTempPinNote'),
+      claimTokenInput: document.getElementById('claimTokenInput'),
       claimNameDisplay: document.getElementById('claimNameDisplay'),
       claimPinInput: document.getElementById('claimPinInput'),
       claimPinConfirmInput: document.getElementById('claimPinConfirmInput'),
@@ -955,6 +832,7 @@
       loginModalTitle: document.getElementById('loginModalTitle'),
       loginNameInput: document.getElementById('loginNameInput'),
       loginPinInput: document.getElementById('loginPinInput'),
+      openClaimFromLoginBtn: document.getElementById('openClaimFromLoginBtn'),
       signOutBtn: document.getElementById('signOutBtn'),
       closeLoginBtn: document.getElementById('closeLoginBtn'),
       submitLoginBtn: document.getElementById('submitLoginBtn'),
@@ -1200,6 +1078,46 @@
       updateExportLockUI();
     }
 
+    function persistSession(role, name, pin) {
+      const cleanRole = String(role || 'public').toLowerCase();
+      const cleanName = String(name || '').trim();
+      const cleanPin = String(pin || '').trim();
+      state.role = cleanRole;
+      state.userName = cleanName;
+      state.userPin = cleanPin;
+      if (cleanRole === 'host') {
+        localStorage.setItem(STORAGE_KEYS.role, 'host');
+        localStorage.setItem(STORAGE_KEYS.memberName, cleanName || 'Raghav');
+        localStorage.setItem(STORAGE_KEYS.hostPin, cleanPin);
+        localStorage.removeItem(STORAGE_KEYS.memberPin);
+      } else if (cleanRole === 'member') {
+        localStorage.setItem(STORAGE_KEYS.role, 'member');
+        localStorage.setItem(STORAGE_KEYS.memberName, cleanName);
+        localStorage.setItem(STORAGE_KEYS.memberPin, cleanPin);
+        localStorage.removeItem(STORAGE_KEYS.hostPin);
+      }
+      syncRoleUI();
+    }
+
+    function openClaimModal(prefillToken = '', prefillName = '', tempPin = '') {
+      state.pendingInviteToken = String(prefillToken || '').trim().toUpperCase();
+      state.pendingInviteName = String(prefillName || '').trim();
+      state.pendingInviteTempPin = String(tempPin || '').trim();
+      els.claimModalTitle.textContent = state.pendingInviteName ? `Welcome, ${state.pendingInviteName}` : 'Claim Invite & Set PIN';
+      els.claimTokenInput.value = state.pendingInviteToken;
+      els.claimNameDisplay.value = state.pendingInviteName;
+      els.claimPinInput.value = '';
+      els.claimPinConfirmInput.value = '';
+      if (state.pendingInviteTempPin) {
+        els.claimTempPinNote.textContent = `Your temporary 4-digit PIN is ${state.pendingInviteTempPin}. Tap "Sign In With Temp PIN" below, or set your own permanent PIN.`;
+        els.useTempPinBtn.style.display = 'inline-flex';
+      } else {
+        els.claimTempPinNote.textContent = 'Enter your invite code and choose a personal PIN (at least 4 digits).';
+        els.useTempPinBtn.style.display = 'none';
+      }
+      els.claimModal.classList.add('open');
+    }
+
     function fillCalendarGrid(labelEl, gridEl, fromCover) {
       const year = state.calYear, month = state.calMonth;
       const firstDay = new Date(year, month, 1).getDay();
@@ -1327,7 +1245,7 @@
       state.bucketList[idx] = { ...prev, checked: nextVal, completedBy: nextVal ? state.userName : '', completedAt: nextVal ? normalizeIsoDate(new Date()) : '' };
       renderBucketList();
       try {
-        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'toggleBucketItem', id, checked: nextVal, ...buildAuthPayload() }) });
+        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'toggleBucketItem', id, checked: nextVal, completedBy: state.userName, ...buildAuthPayload() }) });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Could not update checklist');
         if (Array.isArray(data.bucketList)) { state.bucketList = data.bucketList; renderBucketList(); }
@@ -1362,7 +1280,7 @@
         row.innerHTML = `
           <div>
             <strong>${escapeHtml(inv.name)}</strong>
-            <span class="spread-meta">(${statusLabel} • ${inv.postCount} posts)</span>
+            <span class="spread-meta">(${statusLabel} • ${inv.postCount || 0} posts)</span>
           </div>
           <div style="display:flex; gap:6px;">
             <button type="button" class="mod-btn" data-copy-sms="${escapeHtml(smsText)}">Copy Text</button>
@@ -1411,7 +1329,7 @@
         if (data.session && data.session.authenticated) {
           state.role = data.session.role;
           state.userName = data.session.name;
-        } else if (state.role !== 'public') {
+        } else if (state.role !== 'public' && Array.isArray(data.invites)) {
           state.role = 'public'; state.userName = ''; state.userPin = '';
           localStorage.removeItem(STORAGE_KEYS.role); localStorage.removeItem(STORAGE_KEYS.memberName);
           localStorage.removeItem(STORAGE_KEYS.memberPin); localStorage.removeItem(STORAGE_KEYS.hostPin);
@@ -1425,21 +1343,7 @@
 
         if (data.session && data.session.pendingInvite) {
           const inv = data.session.pendingInvite;
-          state.pendingInviteToken = inv.token;
-          state.pendingInviteName = inv.name;
-          state.pendingInviteTempPin = inv.tempPin || '';
-          els.claimModalTitle.textContent = `Welcome, ${inv.name}`;
-          els.claimNameDisplay.value = inv.name;
-          els.claimPinInput.value = '';
-          els.claimPinConfirmInput.value = '';
-          if (inv.tempPin) {
-            els.claimTempPinNote.textContent = `Your temporary 4-digit PIN is ${inv.tempPin}. Tap "Sign In With Temp PIN" below, or set your own permanent PIN.`;
-            els.useTempPinBtn.style.display = 'inline-flex';
-          } else {
-            els.claimTempPinNote.textContent = 'Set your own personal PIN (at least 4 digits) below.';
-            els.useTempPinBtn.style.display = 'none';
-          }
-          els.claimModal.classList.add('open');
+          openClaimModal(inv.token, inv.name, inv.tempPin || '');
         }
 
         const visible = getVisibleMemories();
@@ -1774,9 +1678,9 @@
         if (!data.ok) throw new Error(data.error || 'Could not create invite');
 
         const link = `${window.location.origin}${window.location.pathname}?by=${encodeURIComponent(data.invite.name)}&token=${encodeURIComponent(data.invite.token)}`;
-        const smsText = buildInviteSmsText(data.invite.name, link, data.invite.tempPin);
+        const smsText = buildInviteSmsText(data.invite.name, link, data.invite.tempPin || 'set own PIN');
         state.latestInviteText = smsText;
-        state.invites = data.invites || [];
+        if (Array.isArray(data.invites)) state.invites = data.invites;
         els.inviteTextPreview.textContent = smsText;
         els.latestInviteBox.style.display = 'block';
         if (navigator.share) els.shareInviteBtn.style.display = 'inline-block';
@@ -1806,8 +1710,8 @@
         const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'loginMember', name: state.pendingInviteName, pin: state.pendingInviteTempPin }) });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Temp PIN sign-in failed');
-        state.role = 'member'; state.userName = data.name; state.userPin = data.pin;
-        localStorage.setItem(STORAGE_KEYS.role, 'member'); localStorage.setItem(STORAGE_KEYS.memberName, data.name); localStorage.setItem(STORAGE_KEYS.memberPin, data.pin);
+        const sess = data.session || {};
+        persistSession('member', data.name || sess.name || state.pendingInviteName, data.pin || state.pendingInviteTempPin);
         state.pendingInviteToken = ''; state.pendingInviteName = ''; state.pendingInviteTempPin = '';
         els.claimModal.classList.remove('open');
         await loadFeed();
@@ -1821,22 +1725,30 @@
     });
 
     els.submitClaimBtn.addEventListener('click', async () => {
+      const token = (els.claimTokenInput.value || state.pendingInviteToken || '').trim().toUpperCase();
+      const name = (els.claimNameDisplay.value || state.pendingInviteName || '').trim();
       const pin = els.claimPinInput.value.trim();
       const confirmPin = els.claimPinConfirmInput.value.trim();
+      if (!token) return alert('Enter your invite code.');
       if (pin.length < 4) return alert('Choose a PIN that is at least 4 characters.');
       if (pin !== confirmPin) return alert('PINs do not match.');
       els.submitClaimBtn.disabled = true;
       try {
-        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'claimInvite', token: state.pendingInviteToken, pin }) });
+        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'claimInvite', token, name, pin }) });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Could not set up PIN');
-        state.role = 'member'; state.userName = data.member.name; state.userPin = data.member.pin;
-        localStorage.setItem(STORAGE_KEYS.role, 'member'); localStorage.setItem(STORAGE_KEYS.memberName, state.userName); localStorage.setItem(STORAGE_KEYS.memberPin, data.userPin);
+        const member = data.member || data.session || {};
+        persistSession('member', member.name || name, member.pin || pin);
         state.pendingInviteToken = ''; state.pendingInviteName = ''; state.pendingInviteTempPin = '';
         els.claimModal.classList.remove('open');
         await loadFeed();
       } catch (err) { alert(err.message); }
       finally { els.submitClaimBtn.disabled = false; }
+    });
+
+    els.openClaimFromLoginBtn.addEventListener('click', () => {
+      els.loginModal.classList.remove('open');
+      openClaimModal('', els.loginNameInput.value.trim(), '');
     });
 
     els.accountBtn.addEventListener('click', () => openLoginModal());
@@ -1849,15 +1761,20 @@
       if (!name || !pin) return alert('Enter both your name and PIN.');
       els.submitLoginBtn.disabled = true;
       try {
-        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'loginMember', name, pin }) });
-        const data = await res.json();
+        let res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'loginMember', name, pin }) });
+        let data = await res.json();
+        if (!data.ok && name.toLowerCase() === 'raghav') {
+          res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'hostLogin', pin }) });
+          data = await res.json();
+        }
         if (!data.ok) throw new Error(data.error || 'Sign in failed');
-        if (data.role === 'host') {
-          state.role = 'host'; state.userName = data.name; state.userPin = data.hostPin;
-          localStorage.setItem(STORAGE_KEYS.role, 'host'); localStorage.setItem(STORAGE_KEYS.memberName, data.name); localStorage.setItem(STORAGE_KEYS.hostPin, data.hostPin); localStorage.removeItem(STORAGE_KEYS.memberPin);
+        const sess = data.session || {};
+        const resolvedRole = (data.role || sess.role || 'member').toLowerCase();
+        const resolvedName = data.name || sess.name || name;
+        if (resolvedRole === 'host') {
+          persistSession('host', resolvedName, data.hostPin || pin);
         } else {
-          state.role = 'member'; state.userName = data.name; state.userPin = data.pin;
-          localStorage.setItem(STORAGE_KEYS.role, 'member'); localStorage.setItem(STORAGE_KEYS.memberName, data.name); localStorage.setItem(STORAGE_KEYS.memberPin, data.pin); localStorage.removeItem(STORAGE_KEYS.hostPin);
+          persistSession('member', resolvedName, data.pin || pin);
         }
         els.loginModal.classList.remove('open');
         await loadFeed();
@@ -1920,7 +1837,7 @@
       if (state.rawImage) { renderFilmCanvas(); imageBase64 = els.filmCanvas.toDataURL('image/jpeg', 0.84); }
       els.submitMemoryBtn.disabled = true; els.submitMemoryBtn.textContent = 'Posting…';
       try {
-        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addMemory', ...buildAuthPayload(), author, activityDate, location, questTag, caption, filmPreset, visibility, imageBase64, mimeType: 'image/jpeg' }) });
+        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addMemory', ...buildAuthPayload(), author, role: state.role, activityDate, location, questTag, caption, filmPreset, visibility, imageBase64, mimeType: 'image/jpeg' }) });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Could not save memory');
         const bucketIdToComplete = state.pendingBucketIdToCheck;
