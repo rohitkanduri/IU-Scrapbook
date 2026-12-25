@@ -1106,7 +1106,7 @@
       <h2>Raghav’s Host Mode</h2>
       <div class="field">
         <label for="hostPinInput">Enter Host PIN to pin or remove entries</label>
-        <input id="hostPinInput" type="password" placeholder="4812" />
+        <input id="hostPinInput" type="password" autocomplete="off" placeholder="Enter Host PIN" />
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-ghost" id="clearHostPinBtn">Clear PIN</button>
@@ -1749,7 +1749,7 @@
     els.openAddBtn.addEventListener('click', () => els.addModal.classList.add('open'));
     els.closeAddBtn.addEventListener('click', () => els.addModal.classList.remove('open'));
     els.hostBtn.addEventListener('click', () => {
-      els.hostPinInput.value = localStorage.getItem(STORAGE_KEYS.hostPin) || '';
+      els.hostPinInput.value = '';
       els.hostModal.classList.add('open');
     });
     els.closeHostBtn.addEventListener('click', () => els.hostModal.classList.remove('open'));
