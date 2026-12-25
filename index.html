@@ -567,17 +567,17 @@
       <h2>Personal Invite Links &amp; Temp PINs</h2>
       <div id="inviteHostSection" style="display:none;">
         <p class="spread-meta" style="margin-top:-6px; margin-bottom:14px;">
-          Generates a personal link + 4-digit temporary PIN. Re-inviting an existing friend replaces their prior active invite cleanly.
+          Generates a personal link + invite code. Re-inviting an existing friend replaces their prior active invite cleanly.
         </p>
         <div class="field">
           <label for="inviteNameInput">Friend’s Name</label>
           <input id="inviteNameInput" type="text" placeholder="e.g., Rohit" />
         </div>
         <div class="modal-footer" style="margin-top:6px; margin-bottom:12px;">
-          <button type="button" class="btn-primary btn" id="generateInviteBtn">Generate Invite + Temp PIN</button>
+          <button type="button" class="btn-primary btn" id="generateInviteBtn">Generate Invite Link</button>
         </div>
         <div id="latestInviteBox" style="display:none;" class="field">
-          <label>Ready-to-Send Text Message (Link + Temp PIN)</label>
+          <label>Ready-to-Send Text Message (Link + Invite Code)</label>
           <div class="link-box" id="inviteTextPreview"></div>
           <div class="modal-footer" style="margin-top:8px;">
             <button type="button" class="btn-ghost" id="shareInviteBtn" style="display:none;">Share…</button>
@@ -588,7 +588,7 @@
       </div>
       <div id="inviteGuestSection">
         <p style="font-size:0.92rem; color:var(--muted); margin-top:0;">
-          Ask Raghav for a personal invite link and 4-digit temp PIN. Already have your PIN? Tap <strong>Sign In</strong> in the top bar.
+          Ask Raghav for a personal invite link and invite code. Already have your PIN? Tap <strong>Sign In</strong> in the top bar.
         </p>
       </div>
       <div class="modal-footer"><button type="button" class="btn-ghost" id="closeInviteBtn">Close</button></div>
@@ -861,13 +861,14 @@
       submitMemoryBtn: document.getElementById('submitMemoryBtn')
     };
 
-    function buildInviteSmsText(name, link, tempPin) {
+    function buildInviteSmsText(name, link, token) {
       return [
         `Hey ${name} — here’s your personal link to join our IU ’27 Senior Spring Scrapbook & Bucket List:`,
         link,
         ``,
-        `Temp sign-in PIN: ${tempPin}`,
-        `Open the link, enter that temp PIN (or set your own PIN), and you can check off IU bucket list items, post memories, and use your private board.`
+        `Claim Invite Code: ${token}`,
+        ``,
+        `Open the link, enter that invite code to set your own PIN, and you can check off IU bucket list items, post memories, and use your private board.`
       ].join('\n');
     }
 
@@ -1275,8 +1276,8 @@
         const row = document.createElement('div');
         row.className = 'invite-row';
         const link = `${window.location.origin}${window.location.pathname}?by=${encodeURIComponent(inv.name)}&token=${encodeURIComponent(inv.token)}`;
-        const smsText = buildInviteSmsText(inv.name, link, inv.tempPin || '----');
-        const statusLabel = inv.claimed ? 'PIN set • active' : `temp PIN: ${inv.tempPin || '----'}`;
+        const smsText = buildInviteSmsText(inv.name, link, inv.token || '');
+        const statusLabel = inv.claimed ? 'PIN set • active' : `code: ${inv.token || '----'}`;
         row.innerHTML = `
           <div>
             <strong>${escapeHtml(inv.name)}</strong>
@@ -1678,7 +1679,7 @@
         if (!data.ok) throw new Error(data.error || 'Could not create invite');
 
         const link = `${window.location.origin}${window.location.pathname}?by=${encodeURIComponent(data.invite.name)}&token=${encodeURIComponent(data.invite.token)}`;
-        const smsText = buildInviteSmsText(data.invite.name, link, data.invite.tempPin || 'set own PIN');
+        const smsText = buildInviteSmsText(data.invite.name, link, data.invite.token || '');
         state.latestInviteText = smsText;
         if (Array.isArray(data.invites)) state.invites = data.invites;
         els.inviteTextPreview.textContent = smsText;
